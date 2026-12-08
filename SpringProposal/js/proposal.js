@@ -157,7 +157,7 @@ function drawA(){
   g+=pl_(wallQ(5,8.6,5.4,.55,2.6),'#fff',K,2.2)+`<g transform="${onWall(5.55,5.4,2.52,2.5,1.85)}"><use href="#rCopy" width="200" height="150"/></g></g>`;
   g+=ghost(...P(7.2,3.9),'3','reach')+ghost(...P(12.4,5),'4','reach');
   g+=ln_(P(10.1,5.55),P(11.4,5.55),G4,3,'stroke-dasharray="4 5" id="gate"');
-  g+=ghost(...P(12.9,1.6),'5','hold',1.3,false);
+  g+=ghost(...P(12.9,1.6),'5','hold');
   // record printer by the exit
   const px=13.6,py=.2;
   g+=pl_(wallQ(px,px+.8,py,0,1.4),G2,K,1.6)+dots(wallQ(px,px+.8,py,0,1.4),'dotB')+pl_(sideQ(px+.8,py,py+.8,0,1.4),G3,K,1.6)+pl_(quad(px,px+.8,py,py+.8,1.4),G1,K,1.6);
