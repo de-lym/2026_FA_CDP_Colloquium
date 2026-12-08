@@ -97,13 +97,9 @@
 .authorship-slide .authorship-pair{gap:14px}
 .authorship-slide .authorship-evidence.revised-authorship-image{width:100%;height:auto;aspect-ratio:1600/860;object-fit:contain;flex:none;mix-blend-mode:multiply}
 
-/* Slide 02: Instagram feed images with caption. */
-.ranking-slide .ranking-evidence h2{font:700 32px/1.1 var(--body);color:var(--navy);margin:0}
-
 /* Slide 04: three connected research dimensions, rather than a project timeline. */
 .framework-slide .framework{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:45px;padding:0 5px 10px}
 .framework-slide .framework h1{font:700 34px/1.2 var(--pix);color:var(--navy);text-align:center;max-width:980px;margin:0 auto;text-wrap:balance;text-transform:none;font-style:normal;transform:none}
-.framework-slide .framework h2{font:700 32px/1.1 var(--body);color:var(--navy);margin:0}
 .framework-slide .framework-row{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);gap:3px;align-items:center}
 .framework-card{min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin:0}
 .framework-graphic{display:block;width:100%;height:auto;aspect-ratio:300/185;overflow:visible}
@@ -271,4 +267,15 @@
 #desktopMenu{
  left:calc(10px - var(--desktop-gutter-x));
  bottom:calc(53px - var(--desktop-gutter-y));
+}
+
+
+/* Match the two argumentative statements to the location-policy quotation.
+   Keep the supplied Heading Now local-font license and the existing fallback. */
+.ranking-slide .ranking-caption.argument-statement,
+.framework-slide .framework h1.argument-statement{
+ font:italic 700 31px/1.32 var(--serif);
+ letter-spacing:-.015em;
+ text-transform:none;
+ transform:none;
 }
