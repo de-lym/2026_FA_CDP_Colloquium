@@ -166,7 +166,18 @@ $('menuDesktop').onclick=()=>desktop(true);
 function nav(key){if(endOpen){if(['ArrowLeft','PageUp','Escape'].includes(key))previousFromEnd();return}if(['ArrowRight','PageDown',' '].includes(key))next();else if(['ArrowLeft','PageUp'].includes(key)){if(cur>=0)prev()}else if(key==='n'||key==='N')toggleNotes();else if(key==='t'||key==='T')toggleTimer();else if(key==='f'||key==='F')toggleFullscreen();else if(key==='Escape'){$('notes').hidden=true;closeMenu()}}
 addEventListener('keydown',e=>{if(e.altKey&&cur>=0&&S[cur].live&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();jumpWalk(walkStep+(e.key==='ArrowRight'?1:-1));return}if(e.target instanceof HTMLButtonElement&&(e.key===' '||e.key==='Enter'))return;if(['ArrowRight','ArrowLeft','PageDown','PageUp',' ','n','N','t','T','f','F','Escape'].includes(e.key)){e.preventDefault();nav(e.key)}});
 document.querySelectorAll('.cap,.tb').forEach(c=>c.addEventListener('click',()=>{document.activeElement?.blur();window.focus()}));
-function fit(){const sc=Math.min(innerWidth/1600,innerHeight/900);$('stage').style.transform='translate(-50%,-50%) scale('+sc+')'}
+/* Keep the presentation canvas at 1600 × 900. The desktop skin and taskbar
+   use the surplus viewport space without changing window or slide geometry. */
+function fit(){
+ const wrap=$('wrap'),stage=$('stage');
+ const w=wrap.clientWidth,h=wrap.clientHeight;
+ const sc=Math.min(w/1600,h/900);
+ if(!Number.isFinite(sc)||sc<=0)return;
+ const gx=Math.max(0,(w/sc-1600)/2),gy=Math.max(0,(h/sc-900)/2);
+ stage.style.setProperty('--desktop-gutter-x',gx+'px');
+ stage.style.setProperty('--desktop-gutter-y',gy+'px');
+ stage.style.transform='translate(-50%,-50%) scale('+sc+')';
+}
 addEventListener('resize',fit);fit();
 function wallClock(){$('wallClock').textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}
 wallClock();setInterval(wallClock,15000);

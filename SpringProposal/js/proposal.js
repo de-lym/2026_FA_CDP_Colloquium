@@ -300,7 +300,7 @@ const RB=['door','dwell','path','pace','aft','sys','win','others','stay'];
 let B={left:false,sold:false,busy:false};
 function panelB(){
   const x=1452,y=104,w=404,rows=RB.length,h=178+rows*28,R=B.left;
-  const S_=B.sold,A1=ACC,A2=ACCD,KK=K;
+  const S_=B.sold,A1=S_?G4:ACC,A2=S_?G4:ACCD,KK=S_?G4:K;
   let g='';
   if(R) g+=`<path d="M${x} ${y} H${x+w} V${y+h} ${Array.from({length:16},(_,i)=>`L${f(x+w-(i+.5)*w/16)} ${y+h+(i%2?0:12)}`).join(' ')} L${x} ${y+h} Z" fill="#fff" stroke="${KK}" stroke-width="1.8"/>`;
   else g+=pl_([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],'#fff',K,1.8);
@@ -312,12 +312,7 @@ function panelB(){
   g+=ln_([x,yy-8],[x+w,yy-8],KK,1.4,R?'stroke-dasharray="3 4"':'');
   g+=tx(x+16,yy+18,R?'Issued to the visitor: 7 records':'Generated: 9 · exportable: 7',{sz:15,c:KK,w:700});
   g+=tx(x+16,yy+40,R?'Retained by the platform: all 9':'Inferences are not exportable.',{sz:13,c:R?A1:MU,w:R?700:500});
-  // A printed record does not update, dim or change holder attribution after transfer.
-  if(S_){const cx=x+w/2,cy=y+h+19;
-    g+=`<g id="outOfDateStamp" transform="rotate(-4 ${cx} ${cy})"><rect x="${cx-188}" y="${cy-24}" width="376" height="48" rx="3" fill="#fff" fill-opacity=".97" stroke="${ACCD}" stroke-width="3"/><rect x="${cx-183}" y="${cy-19}" width="366" height="38" rx="2" fill="none" stroke="${ACCD}" stroke-width="1"/>`+
-         tx(cx,cy-2,'OUT OF DATE',{px:1,sz:20,c:ACCD,a:'middle',w:700})+
-         tx(cx,cy+13,'The new owner is not named here.',{sz:13,c:ACCD,a:'middle',w:600})+`</g>`;
-  }
+  if(S_){g=`<g opacity=".5">${g}</g>`;const cx=x+w/2,cy=y+h/2+4;g+=`<g transform="rotate(-5 ${cx} ${cy})"><rect x="${cx-170}" y="${cy-40}" width="340" height="80" rx="5" fill="#fff" stroke="${ACCD}" stroke-width="3.5"/><rect x="${cx-162}" y="${cy-32}" width="324" height="64" rx="3" fill="none" stroke="${ACCD}" stroke-width="1.2"/>`+tx(cx,cy+2,'HOLDER CHANGED',{px:1,sz:30,c:ACCD,a:'middle',w:700})+tx(cx,cy+23,'this record still names the platform',{sz:13,c:ACCD,a:'middle',w:600})+`</g>`;}
   $('panelB').innerHTML=g;
 }
 const wB=()=>$('walkerB');

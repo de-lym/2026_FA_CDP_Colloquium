@@ -247,3 +247,24 @@
 
 /* Enlarged cover illustration is decorative; do not let its transparent bounds block Start simulation. */
 .prototype-cover-content .visual-card img{pointer-events:none}
+
+
+/* Full-viewport desktop skin; preserve the original 16:9 presentation canvas.
+   The gutters are measured in the same coordinate system as the scaled stage. */
+#wrap{position:fixed;inset:0;width:auto;height:auto;min-height:0;overflow:hidden;background:var(--desk)}
+#stage{--desktop-gutter-x:0px;--desktop-gutter-y:0px;background:transparent;overflow:visible}
+#stage::before,#stage::after{
+ inset:calc(0px - var(--desktop-gutter-y)) calc(0px - var(--desktop-gutter-x));
+}
+#stage::after{
+ content:"";position:absolute;z-index:-1;background:var(--desk);pointer-events:none;
+}
+#task{
+ left:calc(0px - var(--desktop-gutter-x));
+ right:calc(0px - var(--desktop-gutter-x));
+ bottom:calc(0px - var(--desktop-gutter-y));
+}
+#desktopMenu{
+ left:calc(10px - var(--desktop-gutter-x));
+ bottom:calc(53px - var(--desktop-gutter-y));
+}
