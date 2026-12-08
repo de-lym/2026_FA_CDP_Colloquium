@@ -1,0 +1,59 @@
+/* V5: image-first editorial deck; evidence credit stays, narration moves to notes. */
+.visual-slide{padding:18px 22px 15px;gap:10px}
+.visual-slide .meta{margin:0;padding-bottom:7px;font-size:12px}
+.visual-slide .statement,.dual-statement h1{margin:0;text-align:center;font-size:39px;line-height:1.08;white-space:normal;text-transform:none;letter-spacing:-.015em;font-style:normal;transform:none;max-width:100%}
+.visual-slide[data-s="01"] .statement{font-size:40px;max-width:1000px;margin:0 auto}
+.visual-slide[data-s="04"] .statement{font-size:48px}
+.visual-pair,.visual-trio{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0}
+.visual-trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.visual-card{display:flex;flex-direction:column;min-width:0;min-height:0;margin:0;background:#f8f1ec;border:1px solid #b6a4bf;box-shadow:3px 3px #dfd0e0;overflow:hidden}
+.visual-card img{width:100%;min-height:0;flex:1;object-fit:contain;display:block;background:#f0e8ef}
+.visual-card figcaption,.rule-card figcaption{padding:7px 10px;background:#e8d8e9;border-top:1px solid #b6a4bf;font:11px/1.25 var(--mono);color:#5a426e;text-align:center;flex:none;display:flex;flex-direction:column;gap:3px}
+.visual-card figcaption b{font:700 24px var(--pix);color:#263451}
+.visual-card a {text-decoration:none}
+.visual-card a:hover{text-decoration:underline}
+.opening-pair{grid-template-columns:1.12fr .88fr}
+.location-plate img{background:#fcfbfa}
+.authorship-pair img{background:#ece4ed}
+.dual-statement{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dual-statement h1{font-size:33px;border-top:3px solid #b17fb8;padding:9px 0 0}
+.visual-trio .visual-card figcaption{min-height:50px}
+.v5-corpus{display:grid;grid-template-columns:56% 44%;gap:12px;flex:1;min-height:0;padding-right:12px}
+.v5-corpus .matrix{padding:14px;background:#f9f3ed}
+.v5-corpus .matrix table{border-collapse:collapse;table-layout:fixed;font:11.5px var(--mono);width:100%;flex:1;margin:5px 0}
+.v5-corpus .matrix td{border:1px solid #d9cbdc;width:12px;height:24px}
+.v5-corpus .matrix td.on{background:#d9c0df}
+.v5-corpus .matrix tr.hot td.on{background:#b17fb8;border-color:#a279a8}
+.v5-corpus .matrix tr.hot td.h{color:#805597;font-weight:bold}
+.v5-corpus .matrix td.h,.v5-corpus .matrix td.n{border:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.v5-corpus .matrix th{height:72px;vertical-align:bottom;font-size:9px;color:#675d73;font-weight:400;padding:0}
+.v5-corpus .matrix th span{display:block;transform:rotate(-65deg);transform-origin:left bottom;width:12px;white-space:nowrap;margin-left:7px}
+.numberhead{display:flex;align-items:center;gap:10px;border-bottom:1px solid #b6a4bf;padding-bottom:7px;color:#76558c}
+.numberhead b{font:700 41px/.9 var(--pix)}.numberhead span{font:700 11px var(--mono);margin-right:12px}
+.v5-rule{display:flex;flex-direction:column;gap:10px;min-height:0}
+.rule-card{display:flex;flex-direction:column;border:1px solid #b6a4bf;box-shadow:3px 3px #dfd0e0;background:#f3e9f2;margin:0;flex:none}
+.rule-card blockquote{font:600 18px/1.2 var(--body);color:#263451;margin:10px}
+.rule-card figcaption{font-size:10px;padding:5px}
+.rule-card pre{background:#25325c;color:#f7edf6;padding:7px 10px;margin:0;font:12px/1.25 var(--mono);white-space:pre-wrap}
+.recordshot{flex:1}
+.appendix-links{text-align:center;font:12px var(--mono);color:#76558c}
+#attempts .at{padding:8px 9px;min-height:35px}
+#attempts .at .r{margin-top:4px;font-size:12px}
+#attempts .at b{font-size:17px}
+#exe .cap .s{display:none}
+#exe .cap #guideToggle{margin-left:auto}
+#liveGuide{padding:14px 20px 12px}
+#liveGuide h1{font-style:normal;text-align:center;text-transform:none;font-size:39px;line-height:1.05;margin:10px 0 0}
+#guideBody{gap:7px}
+#guideBody .guide-kicker{margin:0;padding-bottom:6px}
+#guideBody .guide-visual{flex:1;min-height:0;display:grid;place-items:center;background:#eee1ed;border:1px solid #b59abd;box-shadow:3px 3px #decce0}
+.guide-visual img{width:88%;height:100%;min-height:0;object-fit:contain}
+#guideBody .guide-export{display:grid;grid-template-columns:1fr 1fr;gap:15px;flex:1;min-height:0}
+#guideBody .guide-export .visual-card img{background:#eee0ee}
+#guideBody .export-source{text-align:center;font:700 16px/1.2 var(--pix);padding-top:6px;color:#523c64}
+#guideBody .export-source a{color:#735786;font:12px var(--mono)}
+.guide-footer{margin-top:10px}
+.guide-footer span{font-size:10px}
+.opening-pair{grid-template-columns:1.03fr .97fr}
+.location-plate img{padding:14px;background:#f7f3ef}
+.visual-slide[data-s="01"] .statement{font-size:38px}

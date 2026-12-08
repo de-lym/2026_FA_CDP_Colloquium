@@ -1,0 +1,40 @@
+/* Original pixel-art file transfer for the presentation launch. The desktop and
+   presentation pages retain their existing design. */
+#boot{left:570px;top:294px;width:460px}
+#boot .boot-bd{gap:14px;padding:20px 25px 24px}
+#boot .boot-graphic{display:block;width:100%;height:128px;overflow:hidden;flex:none}
+#boot .boot-bd strong{font:700 24px/1.1 var(--pix);color:var(--navy);text-align:center}
+#boot .boot-track{height:26px;background:#eee8df;overflow:hidden;padding:2px}
+#boot .boot-track i{
+ width:100%;height:100%;display:block;
+ background:linear-gradient(90deg,var(--accent) 0 calc(100% - 3px),transparent calc(100% - 3px) 100%);
+ background-size:6.25% 100%;
+ animation:boot-segments 1.76s steps(16,end) forwards;
+}
+@keyframes boot-segments{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.boot-file{opacity:0;transform-origin:0 0}
+.loading-state .boot-file{animation:boot-transfer 1.05s steps(1,end) both}
+.loading-state .boot-file-a{animation-delay:.04s}
+.loading-state .boot-file-b{animation-delay:.34s}
+.loading-state .boot-file-c{animation-delay:.64s}
+@keyframes boot-transfer{
+  0%{opacity:0;transform:translate(45px,47px)}
+  9%{opacity:1;transform:translate(59px,35px)}
+  18%{opacity:1;transform:translate(78px,22px)}
+  27%{opacity:1;transform:translate(101px,13px)}
+  36%{opacity:1;transform:translate(126px,7px)}
+  45%{opacity:1;transform:translate(151px,6px)}
+  54%{opacity:1;transform:translate(175px,10px)}
+  63%{opacity:1;transform:translate(198px,20px)}
+  72%{opacity:1;transform:translate(221px,34px)}
+  81%{opacity:1;transform:translate(239px,43px)}
+  90%,100%{opacity:0;transform:translate(256px,47px)}
+}
+.boot-arrival{opacity:0}
+.loading-state .boot-arrival{animation:boot-arrival 1.75s steps(1,end) forwards}
+@keyframes boot-arrival{0%,50%{opacity:0}51%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ #boot .boot-track i{clip-path:none}
+ .boot-file{opacity:0}
+ .boot-arrival{opacity:1}
+}

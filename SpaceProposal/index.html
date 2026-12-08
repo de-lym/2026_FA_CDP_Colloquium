@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial study · open question</title>
+<meta name="claude:search" content="Two interactive slide graphics for a proposed spatial study of data custody. An axonometric drawing of one room in three bays (input, access, departure) with a visitor who opts in or walks around a sensing zone, stands at a window or behind a wall, and leaves with a printed receipt. A section drawing asks whether leaving a space ends its custody, with timelines for the visitor and the room left behind.">
+<link rel="stylesheet" href="css/proposal.css">
+</head>
+<body>
+<script src="js/embed-mode.js"></script>
+<div class="wrap">
+  <section class="sheet" id="A" aria-label="Sheet 1: one room, three conditions">
+    <svg id="svgA" viewBox="0 0 1920 1080" role="img" aria-label="Axonometric of one proposed room: a ceiling sensor over a scan zone with a consent line, a partition carrying the exportable view with the system-generated room behind it, a records cluster of name cards on the back wall, a records map on the floor, and a record printer by the exit."></svg>
+    <div class="ctl">
+      <button class="k" id="aIn">Route 1 · scan, observe, export, records</button>
+      <button class="b" id="aBy">Route 2 · bypass, straight to the record</button>
+      <button class="r" id="aR">Reset</button>
+    </div>
+  </section>
+  <section class="sheet" id="B" aria-label="Sheet 2: does leaving end custody">
+    <svg id="svgB" viewBox="0 0 1920 1080" role="img" aria-label="Section through the exit: the visitor leaves with a printed record while the visitor’s name card stays in the records cluster, which later passes to a new owner when the platform changes hands. Two timelines show the visit ending at the threshold and custody continuing."></svg>
+    <div class="ctl">
+      <button class="k" id="bOut">Leave the room</button>
+      <button class="b" id="bSell" disabled>When the platform changes hands</button>
+      <button class="r" id="bR">Reset</button>
+    </div>
+  </section>
+  <p class="note">Proposed. No sensors are active and every record here is staged.</p>
+</div>
+
+<script src="js/proposal.js"></script>
+</body>
+</html>

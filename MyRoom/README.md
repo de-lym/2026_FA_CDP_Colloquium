@@ -1,0 +1,3 @@
+# MyRoom
+
+Standalone prototype, Draft 24 with the final presentation revisions. Open `index.html` via a static HTTP server. No build step is required. The default starts with zero prebuilt simulated visitors; `?demo=1` starts with 48 and shorter waits; `?records=20` starts with 20 without demo timing. Change the CSS in `css/room.css`, the simulation in `js/room.js`, and the policy CSVs in `data/`. `js/policy-loader.js` loads the CSVs before starting the simulation. The presentation bridge is retained. The [research folder](research/README.md) documents the selection and generates `data/policy-corpus.csv`; the other supporting runtime CSVs are preserved from the original prototype. The bundled vendor scripts retain their license notices; font credits are in `fonts/`.

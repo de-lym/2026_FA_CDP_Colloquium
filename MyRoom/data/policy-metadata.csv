@@ -1,0 +1,13 @@
+section,key,value
+statistics,nplat,24
+statistics,nlines,3784
+category_label,location,Location
+category_label,device,Device details
+category_label,contacts,Contacts
+category_label,time,Time and behaviour
+category_label,interests,Interests and guesses
+category_label,face,Face
+category_label,payment,Payment
+category_label,trackers,Cookies and trackers
+category_label,voice,Voice and audio
+category_label,msgcontent,Message content

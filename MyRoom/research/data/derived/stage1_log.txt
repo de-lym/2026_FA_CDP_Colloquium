@@ -1,0 +1,53 @@
+readable sentences: 2451
+
+ 1. What we collect from your device  — in 16/24 platforms (15 companies), 13 sentences
+    PICK [Pinterest 2026-09-04 ¶17] shared wording with: Pinterest
+     Device information: We collect information about the device you use to access our Services, including the type of device, operating system, network service provider, settings and unique device identifiers.
+
+ 2. How you use the service  — in 21/24 platforms (18 companies), 27 sentences
+    PICK [X 2026-09-22 ¶25] shared wording with: X
+     When you use our services, we collect information about how you use our products and services.
+
+ 3. Where you are  — in 17/24 platforms (15 companies), 30 sentences
+    PICK [Facebook 2026-09-02 ¶161] shared wording with: Facebook
+     We use location-related information that you allow us to receive if you turn on the Location Services device setting.
+
+ 4. Your face and body  — in 2/24 platforms (2 companies), 2 sentences
+    PICK [X 2026-09-22 ¶22] shared wording with: X
+     Based on your consent, we may collect and use your biometric information for safety, security, and identification purposes.
+
+ 5. What we work out about you  — in 13/24 platforms (13 companies), 8 sentences
+    PICK [Bluesky 2026-01-09 ¶57] shared wording with: Bluesky
+     We may receive or process Personal Data to create deidentified information that can no longer reasonably be used to infer information about, or otherwise be linked to, a particular individual or household.
+
+ 6. Your interests  — in 16/24 platforms (13 companies), 42 sentences
+    PICK [Spotify 2026-07-01 ¶28] shared wording with: Spotify
+     This is when we use information about you to personalize ads to be more relevant.
+
+ 7. Who we share it with  — in 23/24 platforms (20 companies), 65 sentences
+    PICK [TikTok 2026-09-22 ¶14] shared wording with: TikTok
+     We share Information You Provide, Automatically Collected Information, and Information From Other Sources with these service providers as necessary to enable them to provide their services.
+
+ 8. How long we keep it  — in 20/24 platforms (17 companies), 29 sentences
+    PICK [Facebook 2026-09-02 ¶479] shared wording with: Facebook, Instagram, Threads
+     We keep information as long as we need it to provide our Products, comply with legal obligations or protect our or other’s interests.
+
+ 9. If the company changes hands  — in 11/24 platforms (11 companies), 8 sentences
+    PICK [BeReal 2026-07-07 ¶26] shared wording with: BeReal, X
+     Change in Ownership: In the event of a merger, acquisition, reorganization or sale of assets, or bankruptcy, BeReal may share, sell or transfer information about you.
+
+10. Your copy  — in 16/24 platforms (15 companies), 17 sentences
+    PICK [BeReal 2026-07-07 ¶49] shared wording with: BeReal
+     Right to access and obtain a copy of your data: you may request access to your personal data.
+
+11. Deleting  — in 15/24 platforms (13 companies), 21 sentences
+    PICK [LINE 2026-07-31 ¶113] shared wording with: LINE
+     Once we receive your request to delete your account, we will delete your information according to Applicable Laws and internal rules after retaining such information for a given period of time.
+
+12. What stays  — in 10/24 platforms (9 companies), 11 sentences
+    PICK [Spotify 2026-07-01 ¶73] shared wording with: Spotify
+     After your account is deleted, we keep some data for a longer time period but for very limited purposes.
+
+13. What we get from elsewhere  — in 14/24 platforms (11 companies), 13 sentences
+    PICK [TikTok 2026-09-22 ¶4] shared wording with: TikTok
+     We collect your information in three ways: Information You Provide, Automatically Collected Information, and Information From Other Sources.

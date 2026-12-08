@@ -1,0 +1,28 @@
+platform,company,documents,version_dates,paragraphs,in_corpus,note
+BeReal,BeReal,Privacy Policy,2026-07-07,104,yes,
+Bluesky,Bluesky,Privacy Policy,2026-01-09,76,yes,
+Expedia,Expedia,Privacy Policy,2022-10-19,63,no,left out in stage 1 (EXCL)
+Facebook,Meta,Privacy Policy,2026-09-02,1009,yes,
+Instagram,Meta,Privacy Policy,2026-09-04,492,yes,
+LINE,LINE,Privacy Policy,2026-07-31,182,yes,
+LinkedIn,LinkedIn,Privacy Policy,2026-08-22,65,yes,
+Mastodon,Mastodon,Privacy Policy,2026-09-17,29,yes,
+Moltbook,Moltbook,Privacy Policy,2026-09-24,64,yes,
+Parler,Parler,Privacy Policy,2026-06-16,95,yes,
+Pinterest,Pinterest,Privacy Policy,2026-09-04,130,yes,
+Quora,Quora,Privacy Policy,2025-10-23,49,yes,
+Reddit,Reddit,Privacy Policy,2026-09-17,86,yes,
+Snapchat,Snapchat,Privacy Policy,2026-08-05,104,yes,
+Spotify,Spotify,Privacy Policy,2026-07-01,105,yes,
+Telegram,Telegram,Privacy Policy,2026-08-22,150,no,left out in stage 1 (EXCL)
+Threads,Meta,Privacy Policy,2026-06-29,37,yes,
+TikTok,TikTok,Privacy Policy,2026-09-22,150,yes,
+TruthSocial,TruthSocial,Privacy Policy,2025-10-23,123,yes,
+Tumblr,Tumblr,Privacy Policy,2026-06-04,110,yes,
+Twitch,Twitch,Privacy Policy,2026-08-13,74,yes,
+Twitter,Twitter,Privacy Policy,2023-10-17,124,no,left out in stage 1 (EXCL); X covers the same company
+Upscrolled,Upscrolled,Privacy Policy,2026-07-27,90,yes,
+WeChat,WeChat,Privacy Policy,2026-08-06,130,yes,
+WhatsApp,Meta,Privacy Policy,2026-07-03,104,yes,
+X,X,Privacy Policy,2026-09-22,128,yes,
+YouTube,Google,Privacy Policy,2026-09-09,248,yes,

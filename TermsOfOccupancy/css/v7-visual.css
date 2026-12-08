@@ -1,0 +1,64 @@
+/* V7: brighter violet emphasis, not a redesign of the archival desktop or prototype. */
+:root{
+ --accent:#b28aec;
+ --accent-strong:#8754c7;
+ --accent-pale:#e9ddfa;
+ --mauve:var(--accent);
+ --mauve2:var(--accent-pale);
+ --deep:var(--accent-strong);
+}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+button:not(.ic):not(:disabled):hover{border-color:var(--accent-strong)}
+.ic:focus-visible{outline:none}
+.ic:hover span,.ic:focus-visible span{outline:2px solid var(--accent-strong);outline-offset:1px}
+.ic.cur span,.ic.cur.fic span{background:var(--accent);border-color:var(--accent-strong);color:var(--navy)}
+.ix.cur{background:var(--accent);border-color:var(--accent-strong);color:var(--navy)}
+.ix:hover:not(.cur){border-color:var(--accent-strong);background:var(--accent-pale)}
+.ix:focus-visible{outline:2px solid var(--accent-strong);outline-offset:-1px}
+.act{color:#7146a9}
+#task .cur{background:var(--accent);box-shadow:inset 2px 2px #8361b6,inset -2px -2px #e8d9fb}
+#task .bar i,.boot-track i{background:var(--accent)}
+#attempts .at.cur{background:var(--accent-pale);border-color:var(--accent-strong)}
+#attempts .at.done .r{color:#7046a4}
+#notes{box-shadow:6px 6px 0 var(--accent-strong)}
+#notes .nh{color:#7046a4}
+#notes #nB{white-space:pre-line}
+#desktopMenu button:hover,#desktopMenu button:focus-visible{background:var(--accent-pale)}
+.milestone .dot{background:var(--accent);box-shadow:0 0 0 1px var(--accent-strong)}
+.thin-arrow{color:var(--accent-strong)}
+#mx td.on,.matrix-legend i{background:#bd9aed;border-color:#d6c1f3}
+.term-bar em{background:var(--accent)}
+.term-row.focus .term-bar em{background:var(--accent-strong)}
+.term-row.focus .term-text{color:#6944a1}
+/* Same outer height, with true vertical centering (including the address). */
+.addr{height:46px;padding:6px 2px;align-items:center;gap:8px}
+.addr button,.addr i{height:34px;box-sizing:border-box}
+.addr i{display:flex;align-items:center;padding:0 10px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.addr button{flex:0 0 48px}
+.prototype-cover-content{display:flex;flex-direction:column;flex:1;min-height:0;align-items:center;justify-content:center;gap:18px;padding:12px 15px 8px}
+.prototype-cover-content h1{font:700 63px/1 var(--pix);letter-spacing:-.025em;color:var(--navy);text-align:center}
+.prototype-cover-content .visual-card{flex:1;min-height:0;max-height:490px;width:70%;gap:12px}
+.prototype-cover-content .image-area{min-height:0}
+.prototype-cover-content .visual-card img{width:100%;height:100%;object-fit:contain}
+.prototype-cover-content figcaption b{font:700 23px/1.1 var(--pix)}
+.live-mode #index{top:18px;max-height:414px}
+.live-mode #index .bd{max-height:340px}
+.live-mode #index .ix{font-size:12px;line-height:1.1;padding:1px 4px 1px 17px}
+.live-mode #index .act{margin:3px 3px 2px}
+.live-mode #attempts{top:439px;max-height:383px;overflow:hidden}
+#attempts .bd{overflow:auto;min-height:0}
+#attempts .at{padding:6px 8px;min-height:29px}
+#attempts .at b{font-size:16px}
+#attempts .at .r{margin-top:2px;font-size:11px}
+#focusTools .focus-label{color:#7146a9}
+#focusTools button:hover{background:var(--accent-pale)}
+#exportReference{font-size:11px;margin-left:7px}
+
+/* Cover: image and executable title, without production metadata. */
+.prototype-cover-content{gap:14px;justify-content:center;padding:12px 15px 0}
+.prototype-cover-content h1{font-style:normal;text-transform:none;transform:none;margin:0}
+.prototype-cover-content .visual-card{max-height:465px}
+.prototype-cover-footer{display:flex;align-items:center;justify-content:flex-end;align-self:stretch;flex:none}
+#startSimulation{background:var(--chrome);border:1.5px solid #605d6c;box-shadow:inset 2px 2px #fff7eb,inset -2px -2px #aaa29b;color:var(--navy);font:700 23px var(--pix);padding:10px 25px}
+#startSimulation:hover,#startSimulation:focus-visible{background:var(--accent-pale);outline:2px solid var(--accent-strong);outline-offset:1px}
+#startSimulation:active{box-shadow:inset 2px 2px #99939c,inset -2px -2px #fff7eb}

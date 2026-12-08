@@ -1,0 +1,19 @@
+TERMS OF OCCUPANCY — TYPOGRAPHY CREDITS
+
+EAS VHS — Copyright Lastnames 2026.
+Font supplied by the project author. Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+The font file is unmodified; its display styling is implemented in CSS.
+
+IBM Plex Mono — IBM Corp.
+Official IBM Plex packages, https://github.com/IBM/plex
+Distributed under the SIL Open Font License 1.1.
+See IBM-Plex-Mono-OFL.txt in this directory.
+
+Heading Now Trial 63 Book Italic — Zetafonts.
+Supplied by the project author for academic use. The font is referenced only by
+local installation; its trial font file is not included or served by the site.
+A system italic sans-serif fallback is used when it is not installed.
+https://www.zetafonts.com/licensing
+
+The embedded My Room prototype retains its original typography.

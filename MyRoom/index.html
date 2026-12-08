@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Room — Draft 24</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="js/vendor/jszip.min.js"></script>
+<link rel="stylesheet" href="css/room.css">
+</head>
+<body>
+<div class="deskarea">
+<div class="app" id="app">
+  <div class="titlebar" id="titlebar">My Room.exe <span class="rec" id="recLamp" hidden><i></i>recording</span><span class="wb"><button id="bMin" aria-label="Minimize">_</button><button id="bMax" aria-label="Maximize">□</button><button id="bClose" aria-label="Close">×</button></span></div>
+  <section class="screen" id="enter">
+    <div class="cols" id="cols"></div>
+    <div class="dlg2 hidden" id="find" role="dialog" aria-label="Search">
+      <div class="tbar">My Room · Search</div>
+      <div class="tdoc">
+        <div class="slogo" aria-label="My Room"><span style="color:#D63A6E">M</span><span style="color:#7B5CC4">y</span> <span style="color:#E2A72E">R</span><span style="color:#3FA97A">o</span><span style="color:#4C8FD9">o</span><span style="color:#D63A6E">m</span></div>
+        <p class="mono tsub" id="findSub" hidden></p>
+        <div class="sbar" id="sbar">
+          <button class="sic" id="fAddU" title="Add a username (optional)" aria-label="Add a username (optional)">+</button>
+          <span class="uchip hidden" id="uChip">@<input type="text" id="fUser" autocomplete="off" placeholder="username" aria-label="Username (optional)"></span>
+          <input type="text" id="fName" autocomplete="off" placeholder="Search a name" aria-label="Name">
+          <span class="lchip hidden" id="lChip"></span>
+          <div class="facebox hidden" id="faceBox"><canvas id="faceCv" width="80" height="80" aria-label="Face scan result"></canvas><svg id="faceMesh" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="scanline"></div></div>
+          <button class="sic" id="fLoc" title="Location · term 3" aria-label="Location"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11.5 2.3 6.6A4.3 4.3 0 1 1 9.7 6.6Z" fill="currentColor"/><circle cx="6" cy="4.6" r="1.6" fill="var(--win)"/></svg></button>
+          <button class="sic" id="fFace" title="Face scan · term 4" aria-label="Face scan"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5V1h2.5M8.5 1H11v2.5M11 8.5V11H8.5M3.5 11H1V8.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="5" r="2" fill="currentColor"/><path d="M2.8 9.6c.6-1.6 1.8-2.3 3.2-2.3s2.6.7 3.2 2.3Z" fill="currentColor"/></svg></button>
+          <div class="sysask hidden" id="sysAsk" role="alertdialog"><b id="sysT"></b><span id="sysS"></span><div class="row"><button class="mini" id="sysNo">Block</button><button class="mini hidden" id="sysPhoto">Use a photo</button><button class="mini on" id="sysYes">Allow</button></div></div>
+        </div>
+        <input type="hidden" id="fCity"><input type="file" id="fPhoto" accept="image/*" hidden><p class="faceread" id="faceRead" hidden></p><p class="fnote" id="faceNote" hidden></p>
+        <div class="sbtns"><button class="go ghost" id="fGo">Search</button><button class="go" id="fNext" disabled>Enter the room →</button></div>
+        <div class="fresl" id="fRes"></div>
+      </div>
+      <div class="scanv hidden" id="scanV">
+        <div class="scanL"><canvas id="scanCv" width="320" height="320" aria-label="Face scan"></canvas></div>
+        <div class="scanR"><div class="scanH">Face scan · clause 4</div><ol id="scanList"></ol></div>
+        <div class="scanS" id="scanStrip"></div>
+        <div class="scanB"><span class="mono small" id="scanNote"></span><button class="go" id="scanDone" disabled>Back to search</button></div>
+      </div>
+      <div class="tfoot"><span class="mono small" id="fNote"></span></div>
+    </div>
+    <div id="pops"></div>
+    <div class="dlg2 hidden" id="refuseCard" role="dialog" aria-label="Refusal card">
+      <div class="tbar">Refusal card</div>
+      <div class="cardwrap"><svg id="cardSvg" viewBox="0 0 1000 700" aria-label="Refusal card"></svg></div>
+      <div class="tfoot"><span class="mono small" id="cardNote">Nothing was recorded.</span><span class="row"><button class="go ghost" id="backTerms">Read the terms again</button><button class="go" id="saveCard">Save the card</button></span></div>
+    </div>
+  </section>
+  <section class="screen" id="room">
+    <div class="toolbar">
+      <button class="tb" id="tPrev" aria-label="Read the terms again" title="Read the terms again">←</button>
+      <span class="tsep"></span>
+      <button class="tb" id="tHelp" aria-label="System log" title="System log">?</button>
+      <button class="tb" id="tDash" aria-label="Tracking" title="Tracking">▦</button>
+      <button class="tb" id="tOth" aria-label="Simulation Records" title="Simulation Records">⌂</button>
+      <button class="tb" id="tTerms" aria-label="Terms" title="Terms"></button>
+      <button class="tb" id="tSee" aria-label="What the room sees" title="What the room sees"></button>
+      <button class="go ghost sm" id="tGive">Give something</button>
+      <span class="held" id="held" hidden></span>
+      <button class="go ghost sm hidden" id="tView">Export</button>
+      <button class="go ghost sm hidden" id="tDel">Request deletion</button>
+      <button class="go sm" id="ask" disabled>Request copy →</button>
+    </div>
+    <div class="main">
+      <aside class="side" id="gaveSide"><h2><span id="gaveH">Can come back</span> <span id="gaveN">0</span></h2><ul id="gaveList"></ul></aside>
+      <div class="stage" id="stage"><svg id="roomSvg" viewBox="140 134 720 620" aria-label="The room"></svg><svg id="expSvg" class="hidden" viewBox="140 134 720 620" aria-label="Export: the copy"></svg><div class="viewtag" id="viewTag" hidden></div><div class="sizetag" id="sizeTag"></div></div>
+      <aside class="side" id="madeSide"><h2><span id="madeH">Only the room keeps</span> <span id="madeN">0</span></h2><ul id="madeList"></ul></aside>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section class="screen hidden" id="record">
+    <div class="toolbar">
+      <button class="tb" id="rPrev" aria-label="Back to the room" title="Back to the room">←</button>
+      <span class="tsep"></span>
+      <button class="go ghost sm" id="flip">Turn over</button>
+      <span class="savenote" id="saveNote"></span>
+      <span class="held"></span>
+      <button class="go ghost sm" id="again">Start again</button>
+      <button class="go sm" id="save">Save the export</button>
+    </div>
+    <div class="recwrap"><svg id="recSvg" viewBox="0 0 1600 1000" aria-label="Custody record"></svg></div>
+  </section>
+</div>
+</div>
+<div class="taskbar"><span class="tab" id="taskTab"></span></div>
+<div class="fwlayer">
+  <div class="fw hidden" id="wOthers"><div class="tbar">Simulation Records<button data-x>×</button></div><div class="otabs" id="oTabs"><button data-t="rooms" class="on">Rooms</button><button data-t="map">Map</button><span class="orun"><button class="mini" data-run="1">Simulate a visit</button><button class="mini" data-run="10">+10</button><button class="mini" data-run="0" title="Clear simulated visits">Clear</button><span class="mono small">Records <b id="oCount">0</b></span></span><span class="osub" id="oSub"></span></div><div class="fb" id="othB"></div></div>
+  <div class="fw hidden" id="wDash"><div class="tbar">Tracking · live<button data-x>×</button></div><div class="fb" id="dashB"></div></div>
+  <div class="fw hidden" id="wHelp"><div class="tbar">System log<button data-x>×</button></div><div class="fb mono" id="helpB"></div></div>
+  <div class="fw hidden" id="wTerms"><div class="tbar" id="termsT">Terms<button data-x>×</button></div><div class="fb"><ul class="lines" id="termsL"></ul></div></div>
+  <div class="fw hidden" id="wSee"><div class="tbar">What the room sees<button data-x>×</button></div><div class="fb" style="padding:0;flex:1"><canvas id="see"></canvas></div></div>
+  <div class="fw hidden" id="wSlip"><div class="tbar" id="slipT">Record<button data-x>×</button></div><div class="fb" id="slipB"></div></div>
+  <div class="fw hidden" id="wGive"><div class="tbar">Give something<button data-x>×</button></div><div class="fb" id="giveB">
+    <div class="fsec"><h3>A sentence</h3><div class="frow"><input type="text" id="gText" maxlength="140" placeholder="Type a sentence" aria-label="A sentence"><button class="mini pri" id="gTextB">Give</button></div></div>
+    <div class="fsec"><h3>A photo</h3><p class="fnote">Read on this device and shrunk to 8 × 8 pixels. The file itself is not kept.</p><div class="frow"><input type="file" id="gPhoto" accept="image/*" aria-label="A photo"></div></div>
+    <div class="fsec"><h3>Camera</h3><p class="fnote">The room asks again first. Then it watches for 5 seconds: brightness and movement only. No picture is kept.</p><div class="frow"><button class="mini" id="gCam">Use the camera</button></div></div>
+    <p class="fnote" id="gNote"></p>
+  </div></div>
+  <div class="fw hidden" id="wConsent"><div class="tbar" style="background:var(--butter)">Camera request</div><div class="fb" id="consB"></div><div class="cbtns"><button class="go ghost" id="cNo">Not now</button><button class="go" id="cYes">Allow</button></div></div>
+  <div class="fw hidden" id="wExport"><div class="tbar">data_export<button data-x>×</button></div><div class="fb" style="padding:0;flex:1;display:flex;flex-direction:column"><p class="mono small" id="expNote" style="padding:.4cqw .8cqw;margin:0;border-top:2px solid var(--ink)"></p></div></div>
+  <div class="fw hidden" id="wFour"><div class="tbar">Where everything went<button data-x>×</button></div><div class="fb" id="fourB"></div></div>
+  <div class="fw hidden" id="wLeave"><div class="tbar">Leave?</div><div class="fb mono">Records stay after leaving (simulated). Nothing is actually kept.</div><div class="cbtns"><button class="go ghost" id="lStay">Stay</button><button class="go" id="lLeave">Leave and clear</button></div></div>
+</div>
+<script src="js/vendor/pico.js"></script>
+<script src="js/facefinder.js"></script>
+<script src="js/policy-loader.js"></script>
+</body>
+</html>

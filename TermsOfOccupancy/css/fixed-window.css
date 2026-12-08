@@ -1,0 +1,28 @@
+/* One stable main presentation frame. The title, slides, and proposed
+   studies are different contents of this exact element. */
+#research{
+ left:140px;top:27px;width:1164px;height:797px;box-sizing:border-box;
+}
+#research .title-interior{
+ position:relative;inset:auto;flex:1;min-height:0;
+ width:auto;height:auto;z-index:auto;
+}
+#research .title-interior[hidden],#slideAddress[hidden]{display:none!important}
+#research .embedded-study{
+ position:relative;inset:auto;display:none;flex:1;flex-direction:column;
+ min-height:0;overflow:hidden;width:auto;height:auto;
+ border:1px solid #6c6974;background:var(--paper);
+}
+#research .embedded-study .frame{min-height:0}
+#research .embedded-study iframe{border:0}
+#exe{
+ left:154px;top:41px;width:1136px;height:769px;box-sizing:border-box;z-index:8;
+}
+#exe .tb .x button{
+ width:25px;height:24px;background:var(--chrome);border:1px solid #67636c;
+ box-shadow:inset 2px 2px #fff9ed,inset -2px -2px #a09891;
+ color:var(--navy);font:bold 19px/1 var(--mono);padding:0;
+}
+#exe .tb .x button:hover{outline:1px solid var(--accent-strong)}
+#stage.title-state #index,#stage.title-state #attempts{display:none!important}
+.spatial-trio .photo-credit{font-size:11px;line-height:1.2;max-width:100%}

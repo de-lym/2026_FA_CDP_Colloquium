@@ -1,0 +1,40 @@
+/* A fixed side rail: the tour is navigable without changing either window. */
+#attempts .bd{padding:7px 8px;gap:4px;overflow:hidden}
+#walkChapters{display:grid;gap:3px;flex:none}
+#attempts .at{min-height:0;height:24px;padding:2px 6px;display:flex;align-items:center}
+#attempts .at b{font:600 13px/1 var(--mono)}
+#attempts .at.cur{background:var(--accent);border-color:var(--accent-strong)}
+#walkFooter{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0}
+#walkNav{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:6px;border-top:1px solid #b9a9bc;padding-top:5px}
+#walkNav button,#walkHighlight{height:25px;background:var(--accent);border:1px solid var(--accent-strong);box-shadow:inset 1px 1px #e8d9fb,inset -1px -1px #8361b6;color:var(--navy);font:700 15px var(--mono);cursor:pointer}
+#walkNav button:is(:hover,:focus-visible),#walkHighlight:is(:hover,:focus-visible){outline:2px solid var(--accent-strong);outline-offset:2px}
+#walkNav button:disabled,#walkHighlight:disabled{opacity:.45;cursor:default}
+#walkPosition{font:600 11px var(--mono);text-align:center;color:var(--navy)}
+#recordsTools[hidden]{display:none!important}
+#recordsTools{display:flex;padding:0;border:0;align-items:center;justify-content:space-between;gap:4px}
+.records-label{display:flex;gap:2px;white-space:nowrap;font-size:9px}
+.records-label strong{font-size:11px}
+.records-buttons{display:flex;gap:3px}
+.records-buttons button{font-size:10px;min-height:19px;padding:1px 4px}
+#exe .cap{gap:11px;align-items:center}
+#exe .cap .h{font-size:19px;white-space:nowrap}
+#exe .cap #exeS{display:block;flex:1;min-width:0;color:#eee4f5;font:500 11.5px/1.25 var(--mono);text-align:left}
+#walkHighlight{font-size:10px;height:25px;padding:0 6px;white-space:nowrap;flex:none}
+#walkHighlight[aria-pressed=false]{background:var(--chrome)}
+
+/* Bright amber-orange denotes focus on actual interface evidence; purple remains navigation. */
+#walkHighlight[aria-pressed=true]{background:#ffd15a;border-color:#e58b00;box-shadow:inset 1px 1px #fff5c1,inset -1px -1px #b86f00}
+#walkHighlight:is(:hover,:focus-visible){outline-color:#ff9800}
+
+/* End of presentation: one compact native-style system dialog. */
+#stage.end-state #icons{display:none}
+#endSystem{left:50%;top:calc((100% - 47px)/2);transform:translate(-50%,-50%);width:488px;z-index:15}
+#endSystem .tb{font:600 16px/1 var(--mono);height:34px}
+#endSystem .tb .x button{width:24px;height:23px;padding:0;background:var(--chrome);color:var(--navy);font:700 19px/1 var(--mono);border:1px solid #67636c;box-shadow:inset 2px 2px #fff9ed,inset -2px -2px #a09891;cursor:pointer}
+#endSystem .end-body{display:flex;align-items:center;gap:22px;background:var(--paper);padding:26px 20px 22px;border:1px solid #a5a0a1;border-bottom:0}
+#endSystem .end-icon{width:53px;height:53px;flex:none}
+#endQuestion{margin:0;font:500 17px/1.55 var(--mono);color:var(--navy)}
+#endSystem .end-actions{display:flex;justify-content:center;gap:12px;background:var(--paper);padding:0 20px 22px;border:1px solid #a5a0a1;border-top:0}
+#endSystem .end-actions button{min-width:99px;height:36px;padding:0 13px;font:700 17px/1 var(--pix);border:1px solid #696672;background:var(--chrome);color:var(--navy);box-shadow:inset 2px 2px #fff9ed,inset -2px -2px #a09891;cursor:pointer}
+#endSystem .end-actions .end-yes{background:var(--accent);border-color:var(--accent-strong);box-shadow:inset 2px 2px #e8d9fb,inset -2px -2px #8361b6}
+#endSystem button:is(:hover,:focus-visible){outline:2px solid var(--accent-strong);outline-offset:2px}

@@ -1,0 +1,857 @@
+{
+ "1": [
+  {
+   "p": "Pinterest",
+   "d": "2026-09-04",
+   "para": 17,
+   "w": 29,
+   "shared": [
+    "Pinterest"
+   ],
+   "central": 0.438,
+   "text": "Device information: We collect information about the device you use to access our Services, including the type of device, operating system, network service provider, settings and unique device identifiers."
+  },
+  {
+   "p": "TruthSocial",
+   "d": "2025-10-23",
+   "para": 34,
+   "w": 26,
+   "shared": [
+    "TruthSocial"
+   ],
+   "central": 0.405,
+   "text": "Information in a log file may include IP address (and associated geographic information), browser type, Internet service provider, date/time stamps, and other usage or statistical information."
+  },
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 111,
+   "w": 13,
+   "shared": [
+    "Facebook"
+   ],
+   "central": 0.313,
+   "text": "We collect device information to prevent, diagnose, troubleshoot and fix errors and bugs."
+  },
+  {
+   "p": "Parler",
+   "d": "2026-06-16",
+   "para": 15,
+   "w": 29,
+   "shared": [
+    "Parler"
+   ],
+   "central": 0.289,
+   "text": "When you browse in guest mode, we still collect Device Identifiable Information described in this section, including IP address, device identifiers, and information about your interactions with the Services."
+  },
+  {
+   "p": "Mastodon",
+   "d": "2026-09-17",
+   "para": 5,
+   "w": 17,
+   "shared": [
+    "Mastodon"
+   ],
+   "central": 0.282,
+   "text": "We also may retain server logs which include the IP address of every request to our server."
+  },
+  {
+   "p": "Pinterest",
+   "d": "2026-09-04",
+   "para": 26,
+   "w": 20,
+   "shared": [
+    "Pinterest"
+   ],
+   "central": 0.28,
+   "text": "Analyse users’ log data and device information to identify and investigate suspicious behaviour or violations of our policies or Terms."
+  }
+ ],
+ "2": [
+  {
+   "p": "X",
+   "d": "2026-09-22",
+   "para": 25,
+   "w": 16,
+   "shared": [
+    "X"
+   ],
+   "central": 0.402,
+   "text": "When you use our services, we collect information about how you use our products and services."
+  },
+  {
+   "p": "Snapchat",
+   "d": "2026-08-05",
+   "para": 43,
+   "w": 30,
+   "shared": [
+    "Snapchat"
+   ],
+   "central": 0.321,
+   "text": "A note about information collected by cookies and other technologies: we may use these technologies to collect information when you interact with Services we offer through one of our partners."
+  },
+  {
+   "p": "Quora",
+   "d": "2025-10-23",
+   "para": 2,
+   "w": 18,
+   "shared": [
+    "Quora"
+   ],
+   "central": 0.315,
+   "text": "We collect information directly from you, from third parties, and automatically through your use of the Quora Platform."
+  },
+  {
+   "p": "Tumblr",
+   "d": "2026-06-04",
+   "para": 89,
+   "w": 24,
+   "shared": [
+    "Tumblr"
+   ],
+   "central": 0.297,
+   "text": "To do that, you’ll need to log in to your account or give us certain information about you and/or your use of the Services."
+  },
+  {
+   "p": "YouTube",
+   "d": "2026-09-09",
+   "para": 58,
+   "w": 14,
+   "shared": [
+    "YouTube"
+   ],
+   "central": 0.297,
+   "text": "We use information we collect, like your email address, to interact with you directly."
+  },
+  {
+   "p": "WhatsApp",
+   "d": "2026-07-03",
+   "para": 14,
+   "w": 15,
+   "shared": [
+    "WhatsApp"
+   ],
+   "central": 0.294,
+   "text": "The types of information we receive and collect depend on how you use our Services."
+  }
+ ],
+ "3": [
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 161,
+   "w": 19,
+   "shared": [
+    "Facebook"
+   ],
+   "central": 0.39,
+   "text": "We use location-related information that you allow us to receive if you turn on the Location Services device setting."
+  },
+  {
+   "p": "Moltbook",
+   "d": "2026-09-24",
+   "para": 14,
+   "w": 23,
+   "shared": [
+    "Moltbook"
+   ],
+   "central": 0.38,
+   "text": "Inferences: We may make inferences based on any of the information identified above, such as the geographic location associated with your IP address."
+  },
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 162,
+   "w": 15,
+   "shared": [
+    "Facebook"
+   ],
+   "central": 0.358,
+   "text": "We also receive and use some location-related information even if Location Services is turned off."
+  },
+  {
+   "p": "YouTube",
+   "d": "2026-09-09",
+   "para": 40,
+   "w": 29,
+   "shared": [
+    "YouTube"
+   ],
+   "central": 0.277,
+   "text": "We collect location information when you use our services, which helps us offer features like driving directions, search results for things near you, and ads based on your location."
+  },
+  {
+   "p": "YouTube",
+   "d": "2026-09-09",
+   "para": 205,
+   "w": 32,
+   "shared": [
+    "YouTube"
+   ],
+   "central": 0.277,
+   "text": "If you use Google’s Location services, your device sends information to Google about its location, sensors (like accelerometer), and nearby cell towers and Wi-Fi access points (like MAC address and signal strength)."
+  },
+  {
+   "p": "YouTube",
+   "d": "2026-09-09",
+   "para": 41,
+   "w": 29,
+   "shared": [
+    "YouTube"
+   ],
+   "central": 0.273,
+   "text": "Depending on the products you’re using and settings you choose, Google may use different types of location information to help make some services and products you use more helpful."
+  }
+ ],
+ "4": [
+  {
+   "p": "X",
+   "d": "2026-09-22",
+   "para": 22,
+   "w": 18,
+   "shared": [
+    "X"
+   ],
+   "central": 0.712,
+   "text": "Based on your consent, we may collect and use your biometric information for safety, security, and identification purposes."
+  },
+  {
+   "p": "LinkedIn",
+   "d": "2026-08-22",
+   "para": 24,
+   "w": 39,
+   "shared": [
+    "LinkedIn"
+   ],
+   "central": 0.712,
+   "text": "LinkedIn does not encourage you to provide data that includes genetic, biometric and health data, or data revealing racial and ethnic origin, political opinions, religious or ideological convictions or trade union membership (“Special Category Data”) when using our Services."
+  }
+ ],
+ "5": [
+  {
+   "p": "Bluesky",
+   "d": "2026-01-09",
+   "para": 57,
+   "w": 32,
+   "shared": [
+    "Bluesky"
+   ],
+   "central": 0.399,
+   "text": "We may receive or process Personal Data to create deidentified information that can no longer reasonably be used to infer information about, or otherwise be linked to, a particular individual or household."
+  },
+  {
+   "p": "BeReal",
+   "d": "2026-07-07",
+   "para": 64,
+   "w": 18,
+   "shared": [
+    "BeReal"
+   ],
+   "central": 0.391,
+   "text": "We do not seek to infer sensitive characteristics from your photos, videos or other Content for advertising purposes."
+  },
+  {
+   "p": "Moltbook",
+   "d": "2026-09-24",
+   "para": 14,
+   "w": 23,
+   "shared": [
+    "Moltbook"
+   ],
+   "central": 0.38,
+   "text": "Inferences: We may make inferences based on any of the information identified above, such as the geographic location associated with your IP address."
+  },
+  {
+   "p": "LinkedIn",
+   "d": "2026-08-22",
+   "para": 52,
+   "w": 20,
+   "shared": [
+    "LinkedIn"
+   ],
+   "central": 0.364,
+   "text": "This includes data you or others provided to us and data generated or inferred from your use of our Services."
+  },
+  {
+   "p": "BeReal",
+   "d": "2026-07-07",
+   "para": 82,
+   "w": 41,
+   "shared": [
+    "BeReal"
+   ],
+   "central": 0.41,
+   "text": "In the last twelve (12) months, we may have sold, shared or processed for targeted advertising the following categories of personal information: identifiers, device identifiers, mobile advertising IDs, internet or other electronic network activity information, approximate geolocation information, and advertising-related inferences."
+  },
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 31,
+   "w": 10,
+   "shared": [
+    "Facebook"
+   ],
+   "central": 0.399,
+   "text": "We also infer things about you based on others' activity."
+  }
+ ],
+ "6": [
+  {
+   "p": "Spotify",
+   "d": "2026-07-01",
+   "para": 28,
+   "w": 15,
+   "shared": [
+    "Spotify"
+   ],
+   "central": 0.312,
+   "text": "This is when we use information about you to personalize ads to be more relevant."
+  },
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 627,
+   "w": 38,
+   "shared": [
+    "Facebook",
+    "Instagram"
+   ],
+   "central": 0.485,
+   "text": "Our systems automatically process information we have collected and stored associated with you and others to assess and understand your interests and your preferences and provide you personalised experiences across the Meta Products in accordance with our terms."
+  },
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 701,
+   "w": 38,
+   "shared": [
+    "Facebook",
+    "Instagram"
+   ],
+   "central": 0.485,
+   "text": "Our systems automatically process information we have collected and stored associated with you and others to assess and understand your interests and your preferences and provide you personalised experiences across the Meta Products in accordance with our terms."
+  },
+  {
+   "p": "Instagram",
+   "d": "2026-09-04",
+   "para": 154,
+   "w": 38,
+   "shared": [
+    "Facebook",
+    "Instagram"
+   ],
+   "central": 0.485,
+   "text": "Our systems automatically process information we have collected and stored associated with you and others to assess and understand your interests and your preferences and provide you personalised experiences across the Meta Products in accordance with our terms."
+  },
+  {
+   "p": "Instagram",
+   "d": "2026-09-04",
+   "para": 220,
+   "w": 38,
+   "shared": [
+    "Facebook",
+    "Instagram"
+   ],
+   "central": 0.485,
+   "text": "Our systems automatically process information we have collected and stored associated with you and others to assess and understand your interests and your preferences and provide you personalised experiences across the Meta Products in accordance with our terms."
+  },
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 574,
+   "w": 28,
+   "shared": [
+    "Facebook",
+    "Instagram"
+   ],
+   "central": 0.29,
+   "text": "Processing information with special protections that you provide so we can share it with those you choose, to provide, personalise and improve our Products and to undertake analytics."
+  }
+ ],
+ "7": [
+  {
+   "p": "TikTok",
+   "d": "2026-09-22",
+   "para": 14,
+   "w": 26,
+   "shared": [
+    "TikTok"
+   ],
+   "central": 0.514,
+   "text": "We share Information You Provide, Automatically Collected Information, and Information From Other Sources with these service providers as necessary to enable them to provide their services."
+  },
+  {
+   "p": "Snapchat",
+   "d": "2026-08-05",
+   "para": 62,
+   "w": 15,
+   "shared": [
+    "Snapchat"
+   ],
+   "central": 0.336,
+   "text": "We share your information with our service providers, who process that information on our behalf."
+  },
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 669,
+   "w": 24,
+   "shared": [
+    "Facebook",
+    "Instagram"
+   ],
+   "central": 0.33,
+   "text": "We share information we collect globally, both internally across our offices and data centers and externally with our partners, third parties and service providers."
+  },
+  {
+   "p": "Instagram",
+   "d": "2026-09-04",
+   "para": 192,
+   "w": 24,
+   "shared": [
+    "Facebook",
+    "Instagram"
+   ],
+   "central": 0.33,
+   "text": "We share information we collect globally, both internally across our offices and data centers and externally with our partners, third parties and service providers."
+  },
+  {
+   "p": "Tumblr",
+   "d": "2026-06-04",
+   "para": 4,
+   "w": 25,
+   "shared": [
+    "Tumblr"
+   ],
+   "central": 0.32,
+   "text": "This Privacy Policy also covers our treatment of any information about you that our partners share with us or that we share with our partners."
+  },
+  {
+   "p": "Tumblr",
+   "d": "2026-06-04",
+   "para": 90,
+   "w": 27,
+   "shared": [
+    "Tumblr"
+   ],
+   "central": 0.315,
+   "text": "To help select which ads to show you, we may share some of your information with advertising partners, or allow our advertising partners to “collect” certain information."
+  }
+ ],
+ "8": [
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 479,
+   "w": 23,
+   "shared": [
+    "Facebook",
+    "Instagram",
+    "Threads"
+   ],
+   "central": 0.498,
+   "text": "We keep information as long as we need it to provide our Products, comply with legal obligations or protect our or other’s interests."
+  },
+  {
+   "p": "Instagram",
+   "d": "2026-09-04",
+   "para": 91,
+   "w": 23,
+   "shared": [
+    "Facebook",
+    "Instagram",
+    "Threads"
+   ],
+   "central": 0.498,
+   "text": "We keep information as long as we need it to provide our Products, comply with legal obligations or protect our or other’s interests."
+  },
+  {
+   "p": "Threads",
+   "d": "2026-06-29",
+   "para": 32,
+   "w": 23,
+   "shared": [
+    "Facebook",
+    "Instagram",
+    "Threads"
+   ],
+   "central": 0.498,
+   "text": "We keep information as long as we need it to provide our Products, comply with legal obligations, or protect our or other's interests."
+  },
+  {
+   "p": "Upscrolled",
+   "d": "2026-07-27",
+   "para": 57,
+   "w": 22,
+   "shared": [
+    "Upscrolled"
+   ],
+   "central": 0.43,
+   "text": "We keep personal information only for as long as necessary to provide the Services and fulfill the purposes described in this policy."
+  },
+  {
+   "p": "TikTok",
+   "d": "2026-09-22",
+   "para": 95,
+   "w": 23,
+   "shared": [
+    "TikTok"
+   ],
+   "central": 0.402,
+   "text": "We retain information for as long as necessary to provide the Platform and for the other purposes set out in this Privacy Policy."
+  },
+  {
+   "p": "LinkedIn",
+   "d": "2026-08-22",
+   "para": 52,
+   "w": 21,
+   "shared": [
+    "LinkedIn"
+   ],
+   "central": 0.374,
+   "text": "We generally retain your personal data as long as you keep your account open or as needed to provide you Services."
+  }
+ ],
+ "9": [
+  {
+   "p": "X",
+   "d": "2026-09-22",
+   "para": 74,
+   "w": 21,
+   "shared": [
+    "BeReal",
+    "X"
+   ],
+   "central": 0.61,
+   "text": "We may share, sell, or transfer information about you in connection with a merger, acquisition, reorganization, sale of assets, or bankruptcy."
+  },
+  {
+   "p": "BeReal",
+   "d": "2026-07-07",
+   "para": 26,
+   "w": 26,
+   "shared": [
+    "BeReal",
+    "X"
+   ],
+   "central": 0.596,
+   "text": "Change in Ownership: In the event of a merger, acquisition, reorganization or sale of assets, or bankruptcy, BeReal may share, sell or transfer information about you."
+  },
+  {
+   "p": "Quora",
+   "d": "2025-10-23",
+   "para": 10,
+   "w": 32,
+   "shared": [
+    "Quora"
+   ],
+   "central": 0.485,
+   "text": "We may disclose or transfer your information as part of any merger, sale, and transfer of our assets, acquisition or restructuring of all or part of our business, bankruptcy, or similar event."
+  },
+  {
+   "p": "Moltbook",
+   "d": "2026-09-24",
+   "para": 33,
+   "w": 32,
+   "shared": [
+    "Moltbook"
+   ],
+   "central": 0.445,
+   "text": "We may disclose personal information with our corporate affiliates or in connection with a proposed or actual sale, merger, transfer, acquisition, bankruptcy, or other disposition of some or all of our assets."
+  },
+  {
+   "p": "Tumblr",
+   "d": "2026-06-04",
+   "para": 53,
+   "w": 18,
+   "shared": [
+    "Tumblr"
+   ],
+   "central": 0.384,
+   "text": "Information Disclosed Pursuant to Business Transfers: In some cases, we may choose to buy or sell business assets."
+  },
+  {
+   "p": "TikTok",
+   "d": "2026-09-22",
+   "para": 25,
+   "w": 38,
+   "shared": [
+    "TikTok"
+   ],
+   "central": 0.446,
+   "text": "Your information may be disclosed to third parties in connection with a corporate transaction, such as a merger, sale of assets or shares, reorganisation, financing, change of control, or acquisition of all or a portion of our business."
+  }
+ ],
+ "10": [
+  {
+   "p": "BeReal",
+   "d": "2026-07-07",
+   "para": 49,
+   "w": 18,
+   "shared": [
+    "BeReal"
+   ],
+   "central": 0.433,
+   "text": "Right to access and obtain a copy of your data: you may request access to your personal data."
+  },
+  {
+   "p": "YouTube",
+   "d": "2026-09-09",
+   "para": 93,
+   "w": 27,
+   "shared": [
+    "YouTube"
+   ],
+   "central": 0.392,
+   "text": "You can export a copy of content in your Google Account if you want to back it up or use it with a service outside of Google."
+  },
+  {
+   "p": "YouTube",
+   "d": "2026-09-09",
+   "para": 122,
+   "w": 27,
+   "shared": [
+    "YouTube"
+   ],
+   "central": 0.392,
+   "text": "You can export a copy of content in your Google Account if you want to back it up or use it with a service outside of Google."
+  },
+  {
+   "p": "BeReal",
+   "d": "2026-07-07",
+   "para": 89,
+   "w": 28,
+   "shared": [
+    "BeReal"
+   ],
+   "central": 0.361,
+   "text": "Right to receive a copy: you may request a copy of certain personal information we maintain about you in a portable and, where technically feasible, readily usable format."
+  },
+  {
+   "p": "Tumblr",
+   "d": "2026-06-04",
+   "para": 94,
+   "w": 26,
+   "shared": [
+    "Tumblr"
+   ],
+   "central": 0.337,
+   "text": "As another example, if we are legally required to maintain a copy of your personal information we may deny your request to delete your personal information."
+  },
+  {
+   "p": "Pinterest",
+   "d": "2026-09-04",
+   "para": 93,
+   "w": 19,
+   "shared": [
+    "Pinterest"
+   ],
+   "central": 0.336,
+   "text": "Access: You can request access to the information that we collect and hold about you in a portable format."
+  }
+ ],
+ "11": [
+  {
+   "p": "LINE",
+   "d": "2026-07-31",
+   "para": 113,
+   "w": 31,
+   "shared": [
+    "LINE"
+   ],
+   "central": 0.352,
+   "text": "Once we receive your request to delete your account, we will delete your information according to Applicable Laws and internal rules after retaining such information for a given period of time."
+  },
+  {
+   "p": "Tumblr",
+   "d": "2026-06-04",
+   "para": 94,
+   "w": 26,
+   "shared": [
+    "Tumblr"
+   ],
+   "central": 0.337,
+   "text": "As another example, if we are legally required to maintain a copy of your personal information we may deny your request to delete your personal information."
+  },
+  {
+   "p": "Upscrolled",
+   "d": "2026-07-27",
+   "para": 58,
+   "w": 17,
+   "shared": [
+    "Upscrolled"
+   ],
+   "central": 0.336,
+   "text": "When you delete your account, we begin the process of deleting your personal information from our systems."
+  },
+  {
+   "p": "Snapchat",
+   "d": "2026-08-05",
+   "para": 7,
+   "w": 22,
+   "shared": [
+    "Snapchat"
+   ],
+   "central": 0.311,
+   "text": "You can access, update and delete your information, decide who can contact you and download your data from within the Snapchat app."
+  },
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 466,
+   "w": 34,
+   "shared": [
+    "Facebook"
+   ],
+   "central": 0.498,
+   "text": "If you request that we delete your account or content, it may take up to 90 days to delete your information after we begin the account deletion process or receive a content deletion request."
+  },
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 500,
+   "w": 34,
+   "shared": [
+    "Facebook"
+   ],
+   "central": 0.498,
+   "text": "If you request that we delete your account or content, it may take up to 90 days to delete your information after we begin the account deletion process or receive a content deletion request."
+  }
+ ],
+ "12": [
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 496,
+   "w": 26,
+   "shared": [
+    "Facebook"
+   ],
+   "central": 0.548,
+   "text": "In some cases, we may preserve your information based on the above reasons even after you request deletion of your account or some of your content."
+  },
+  {
+   "p": "Facebook",
+   "d": "2026-09-02",
+   "para": 551,
+   "w": 26,
+   "shared": [
+    "Facebook"
+   ],
+   "central": 0.548,
+   "text": "In some cases, we may preserve your information based on the above reasons even after you request deletion of your account or some of your content."
+  },
+  {
+   "p": "Spotify",
+   "d": "2026-07-01",
+   "para": 73,
+   "w": 19,
+   "shared": [
+    "Spotify"
+   ],
+   "central": 0.385,
+   "text": "After your account is deleted, we keep some data for a longer time period but for very limited purposes."
+  },
+  {
+   "p": "TruthSocial",
+   "d": "2025-10-23",
+   "para": 33,
+   "w": 23,
+   "shared": [
+    "TruthSocial"
+   ],
+   "central": 0.333,
+   "text": "Additionally, Truth Social may store backup copies of content that you post through our Website and Apps for archival and data redundancy purposes."
+  },
+  {
+   "p": "BeReal",
+   "d": "2026-07-07",
+   "para": 37,
+   "w": 17,
+   "shared": [
+    "BeReal"
+   ],
+   "central": 0.331,
+   "text": "At BeReal we have implemented features to ensure that you remain in control of your personal data."
+  },
+  {
+   "p": "LINE",
+   "d": "2026-07-31",
+   "para": 125,
+   "w": 32,
+   "shared": [
+    "LINE"
+   ],
+   "central": 0.313,
+   "text": "We may continue to retain Personal Data in a format in which individuals cannot be identified after the lapse of the storage period prescribed pursuant to Applicable Laws and our internal rules."
+  }
+ ],
+ "13": [
+  {
+   "p": "TikTok",
+   "d": "2026-09-22",
+   "para": 4,
+   "w": 18,
+   "shared": [
+    "TikTok"
+   ],
+   "central": 0.574,
+   "text": "We collect your information in three ways: Information You Provide, Automatically Collected Information, and Information From Other Sources."
+  },
+  {
+   "p": "TikTok",
+   "d": "2026-09-22",
+   "para": 14,
+   "w": 26,
+   "shared": [
+    "TikTok"
+   ],
+   "central": 0.514,
+   "text": "We share Information You Provide, Automatically Collected Information, and Information From Other Sources with these service providers as necessary to enable them to provide their services."
+  },
+  {
+   "p": "Twitch",
+   "d": "2026-08-13",
+   "para": 18,
+   "w": 19,
+   "shared": [
+    "Twitch"
+   ],
+   "central": 0.38,
+   "text": "Information from Other Sources: We may obtain additional information from third parties and sources other than the Twitch Services."
+  },
+  {
+   "p": "LINE",
+   "d": "2026-07-31",
+   "para": 56,
+   "w": 24,
+   "shared": [
+    "LINE"
+   ],
+   "central": 0.369,
+   "text": "In addition, we may collect your information from our Partners and use it in combination with our information for the purpose described in “4."
+  },
+  {
+   "p": "BeReal",
+   "d": "2026-07-07",
+   "para": 12,
+   "w": 23,
+   "shared": [
+    "BeReal"
+   ],
+   "central": 0.337,
+   "text": "Source Description & Context of Collection Other users of the App We may receive information about you from other users of our App."
+  },
+  {
+   "p": "Tumblr",
+   "d": "2026-06-04",
+   "para": 4,
+   "w": 25,
+   "shared": [
+    "Tumblr"
+   ],
+   "central": 0.32,
+   "text": "This Privacy Policy also covers our treatment of any information about you that our partners share with us or that we share with our partners."
+  }
+ ]
+}

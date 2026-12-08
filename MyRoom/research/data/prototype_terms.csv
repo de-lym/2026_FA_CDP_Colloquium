@@ -1,0 +1,14 @@
+n,heading,prototype_does,required_or_optional,if_agreed,if_refused
+1,Device data,"reads screen, language and processor",required,"Screen, processor, language and theme are read.",
+2,Service usage,"records pointer, clicks, pauses and reading time",required,"Time on terms, pointer, clicks and pauses are recorded.",
+3,Location,reads time zone and local time,optional,Time zone read; home location guessed.,A region is still worked out from the time zone. No GPS either way.
+4,Face and body,"asks for the camera, separately",optional,Face scanned (or a stand-in); image search simulated.,"No face scan, no image search."
+5,Inferences,guesses home area and waking hours,required,Readings become guesses.,
+6,Interests,infers interests from where the pointer rests,optional,Where the pointer rests becomes interests and a profile.,"No interests, no profile."
+7,Sharing,passes copies to partners without notice,required,Some records go to partners (simulated).,
+8,Retention,copies records during the visit,required,Extra copies kept over time (simulated).,
+9,Change of ownership,may change owner during the visit,required,The room may be sold (switched off in drafts 23-24).,
+10,Data copy,returns provided and measured data only,required,A copy of provided and measured items only.,
+11,Deletion,deletes provided and measured data,required,Some records deleted; backups may stay.,
+12,Residual data,keeps backups and guesses,required,Some records stay after deletion.,
+13,External sources,brings in data held by other platforms,optional,Other platforms searched (simulated).,"""In other people's contacts"" still appears."

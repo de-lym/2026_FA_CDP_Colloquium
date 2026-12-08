@@ -1,0 +1,52 @@
+/* VOICE: architectural drawing set, calm and exact; one open question per sheet
+   IDEA: a proposal sheet from an architecture review, axonometric and section
+   PICTURE: the room itself, drawn large; the visitor's body moves through it
+   COLOUR and TYPE: the project's cream, lavender and deep plum, pink for consent; EAS VHS + IBM Plex Mono
+   LAYOUT: two 16:9 sheets, drawing first, question as the title, controls under it */
+@font-face{font-family:'EAS VHS';src:url('../fonts/eas-vhs.ttf') format('truetype');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:block;src:url("../fonts/PlexMono-Study-Regular.woff2") format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:block;src:url("../fonts/PlexMono-Study-Medium.woff2") format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:600;font-display:block;src:url("../fonts/PlexMono-Study-SemiBold.woff2") format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:700;font-display:block;src:url("../fonts/PlexMono-Study-Bold.woff2") format('woff2')}
+:root{color-scheme:light;--bg:#f7f3ee;--ink:#2e2547;--mute:#6b5f86}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ebe5ee;color:var(--ink);font:16px/1.5 'IBM Plex Mono',ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1600px;margin:0 auto;padding:clamp(12px,2.5vw,32px);display:grid;gap:clamp(14px,2.5vw,32px)}
+.sheet{position:relative;aspect-ratio:16/9;background:var(--bg);box-shadow:0 1px 0 #d8cfe0,0 10px 30px -18px #2e254755;container-type:inline-size;overflow:hidden}
+.sheet>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{position:absolute;left:0;right:0;bottom:3.2%;display:flex;justify-content:center;gap:.9cqw;flex-wrap:wrap;padding:0 4%}
+.ctl button{font:600 1.05cqw 'IBM Plex Mono',monospace;color:var(--ink);background:#e9dff1;border:2px solid #b49ccc;padding:.55cqw 1.1cqw;min-height:28px;cursor:pointer;box-shadow:inset 0 -3px 0 #d3c3e3}
+.ctl button.k{background:#f3dbe8;border-color:#c77fa6}
+.ctl button.b{background:#dde5f3;border-color:#8aa1c9}
+.ctl button:hover:not(:disabled){transform:translateY(-1px)}
+.ctl button:focus-visible{outline:3px solid #7b55c7;outline-offset:2px}
+.ctl button:disabled{opacity:.42;cursor:default}
+.ctl .r{background:transparent;border-color:transparent;box-shadow:none;color:var(--mute);font-weight:500}
+.still .ctl{display:none}
+#A{background:#f7f7f5}
+#A .ctl button{background:#fff;border-color:#1f1f22;box-shadow:none;color:#1f1f22}
+#A .ctl button.k{background:#8467d3;border-color:#1f1d2b;color:#fff}
+#A .ctl button{border-radius:6px;box-shadow:4px 4px 0 #e4dcf7}
+#A .ctl button.b{background:#fff;border-color:#1f1f22}
+#A .ctl .r{border-color:transparent}
+#A .ctl{left:75.625%;right:auto;width:21.04%;top:70.6%;bottom:8.8%;display:grid;grid-template-rows:1fr 1fr .6fr;gap:.6cqw;padding:0}
+#A .ctl button{width:100%;height:100%;min-height:0;text-align:left;padding:0 .9cqw;box-sizing:border-box;line-height:1.25}
+#A .ctl .r{width:auto;justify-self:start;padding:0 .9cqw}
+#B{background:#f7f7f5}
+#B .ctl button{background:#fff;border-color:#1f1f22;box-shadow:none;color:#1f1f22}
+#B .ctl button.k{background:#8467d3;border-color:#1f1d2b;color:#fff}
+#B .ctl button{border-radius:6px;box-shadow:4px 4px 0 #e4dcf7}
+#B .ctl button.b{background:#fff;border-color:#1f1f22}
+#B .ctl .r{border-color:transparent}
+#B .ctl{left:75.625%;right:auto;width:21.04%;top:70.6%;bottom:8.8%;display:grid;grid-template-rows:1fr 1fr .6fr;gap:.6cqw;padding:0}
+#B .ctl button{width:100%;height:100%;min-height:0;text-align:left;padding:0 .9cqw;box-sizing:border-box;line-height:1.25}
+#B .ctl .r{width:auto;justify-self:start;padding:0 .9cqw}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:0}
+/* Presentation embedding: one sheet, inside the existing fixed frame. */
+html[data-present],html[data-present] body{width:100%;height:100%;margin:0;overflow:hidden;background:#f7f7f5}
+html[data-present] .wrap{width:100%;height:100%;max-width:none;padding:0;display:grid;place-items:center;gap:0}
+html[data-present] .sheet{width:min(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;box-shadow:none;overflow:hidden}
+html[data-present] .note,html[data-present="input"] #B,html[data-present="custody"] #A{display:none}
+html[data-present] .ctl button{cursor:url('../img/cursor.svg') 1 1,pointer}
+html[data-present] .ctl button:disabled{cursor:default}

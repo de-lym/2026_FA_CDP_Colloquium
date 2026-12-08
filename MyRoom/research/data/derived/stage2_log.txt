@@ -1,0 +1,16 @@
+275 sentences in accumulation file
+1 Pinterest 2026-09-04 16 15 13 [] | Device information: We collect information about the device you use to access our Services, including the type of device, operating system, network service provider, settings and unique device identifiers.
+2 X 2026-09-22 21 18 27 [] | When you use our services, we collect information about how you use our products and services.
+3 Facebook 2026-09-02 17 15 29 [] | We also receive and use some location-related information even if Location Services is turned off.
+4 X 2026-09-22 2 2 2 [] | Based on your consent, we may collect and use your biometric information for safety, security, and identification purposes.
+5 Moltbook 2026-09-24 13 13 8 [] | Inferences: We may make inferences based on any of the information identified above, such as the geographic location associated with your IP address.
+6 Instagram 2026-09-04 16 13 40 ['Facebook'] | Our systems automatically process information we have collected and stored associated with you and others to assess and understand your interests and your preferences and provide you personalised experiences across the Meta Products in accordance with our terms.
+7 Snapchat 2026-08-05 23 20 64 [] | We share your information with our service providers, who process that information on our behalf.
+8 TikTok 2026-09-22 20 17 29 [] | We retain information for as long as necessary to provide the Platform and for the other purposes set out in this Privacy Policy.
+9 BeReal 2026-07-07 11 11 8 [] | Change in Ownership: In the event of a merger, acquisition, reorganization or sale of assets, or bankruptcy, BeReal may share, sell or transfer information about you.
+10 BeReal 2026-07-07 16 15 16 [] | Right to receive a copy: you may request a copy of certain personal information we maintain about you in a portable and, where technically feasible, readily usable format.
+11 Upscrolled 2026-07-27 15 13 19 [] | When you delete your account, we begin the process of deleting your personal information from our systems.
+12 Spotify 2026-07-01 10 9 10 [] | After your account is deleted, we keep some data for a longer time period but for very limited purposes.
+13 Twitch 2026-08-13 14 11 13 [] | Information from Other Sources: We may obtain additional information from third parties and sources other than the Twitch Services.
+['BeReal', 'Facebook', 'Instagram', 'Moltbook', 'Pinterest', 'Snapchat', 'Spotify', 'TikTok', 'Twitch', 'Upscrolled', 'X'] 11 10
+corpus17 sentences 275 picks 13

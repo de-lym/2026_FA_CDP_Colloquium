@@ -1,0 +1,249 @@
+/* Terms of Occupancy — revised typographic system.
+   EAS VHS: display; IBM Plex Mono: interface and evidence labels;
+   Heading Now 63 Book Italic (local font): reading, policy excerpts, and narrative. */
+@font-face{font-family:"EAS VHS";src:url("../fonts/eas-vhs.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/IBMPlexMono-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/IBMPlexMono-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/IBMPlexMono-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/IBMPlexMono-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+/* The supplied trial license excludes redistribution and webfont hosting.
+   Match the installed font by verified full/PostScript names; never serve the TTF. */
+@font-face{font-family:"Heading Now Book";src:local("HeadingNow Trial 63 Book Italic"),local("HeadingNowTrial-63BookItalic");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Heading Now Book";src:local("HeadingNow Trial 63 Book Italic"),local("HeadingNowTrial-63BookItalic");font-weight:400;font-style:italic;font-display:swap}
+/* Installed condensed italic fallback for viewers without Heading Now. */
+@font-face{font-family:"Heading Now Fallback";src:local("Arial Narrow Italic"),local("ArialNarrow-Italic"),local("Liberation Sans Narrow Italic"),local("LiberationSansNarrow-Italic"),local("Liberation Sans Italic"),local("LiberationSans-Italic"),local("Arial Italic"),local("Arial-ItalicMT");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Heading Now Fallback";src:local("Arial Narrow Italic"),local("ArialNarrow-Italic"),local("Liberation Sans Narrow Italic"),local("LiberationSansNarrow-Italic"),local("Liberation Sans Italic"),local("LiberationSans-Italic"),local("Arial Italic"),local("Arial-ItalicMT");font-weight:400;font-style:italic;font-display:swap}
+:root{
+ --pix:"EAS VHS","IBM Plex Mono",monospace;
+ --mono:"IBM Plex Mono",ui-monospace,monospace;
+ --dot:"IBM Plex Mono",ui-monospace,monospace;
+ --body:"Heading Now Book","Heading Now Fallback",Arial,sans-serif;
+ --serif:"Heading Now Book","Heading Now Fallback",Arial,sans-serif;
+}
+/* The main wordmark is the only deliberately slanted display treatment. */
+#research .title-interior h1{
+ font:700 92px/1.08 var(--pix);
+ letter-spacing:-.025em;
+ transform:skewX(-8deg);
+ transform-origin:center;
+ white-space:nowrap;
+ max-width:100%;
+}
+.trace-item blockquote{font:600 29px/1.27 var(--serif)}
+#notes #nB{font-family:var(--serif);font-size:18px}
+#notes .nh,#notes .cue{font-family:var(--mono)}
+#desktopMenu .font-credit-menu{
+ display:block;font:14px var(--mono);padding:10px 11px;
+ color:var(--navy);text-decoration:none;background:var(--paper)
+}
+#desktopMenu .font-credit-menu:hover,#desktopMenu .font-credit-menu:focus-visible{background:var(--accent-pale)}
+
+
+/* Compact desktop taskbar. One bevel language for the original menu,
+   selected presentation task and clock; the violet active state is retained. */
+#task{box-sizing:border-box;height:52px;padding:4px 8px;gap:10px;
+ border:0;border-top:2px solid #faf5ed;
+ background:var(--chrome);box-shadow:inset 0 -2px #9b958c,0 -1px #4a5063}
+#task #desktopBtn,#task .cur,#task .clock-tray{box-sizing:border-box;height:36px;
+ display:flex;align-items:center;gap:9px;white-space:nowrap;font:600 14px var(--mono);
+ border:1px solid #69666c;border-radius:0}
+#task #desktopBtn,#stage.desktop-state #task #desktopBtn{
+ justify-content:center;min-width:111px;padding:0 12px;color:var(--navy);
+ background:var(--chrome);box-shadow:inset 2px 2px #fff9ef,inset -2px -2px #979189;
+ cursor:pointer}
+#task #desktopBtn .menu-glyph{font-size:19px;line-height:1}
+#task #desktopBtn[aria-expanded="true"],#task #desktopBtn:active{
+ background:var(--accent-pale);box-shadow:inset 2px 2px #92879c,inset -2px -2px #fff9ef}
+#task .cur{display:flex;align-items:center;gap:9px;min-width:286px;max-width:340px;
+ padding:0 12px;color:var(--navy);background:var(--accent);
+ border-color:#655049;box-shadow:inset 2px 2px #8361b6,inset -2px -2px #e8d9fb}
+#task .cur:before{margin-right:0}
+#task .sp{gap:14px}
+#task #clock{border-right:0;padding-right:0;min-width:46px;text-align:center}
+#task .clock-tray{padding:0 10px;gap:7px;min-width:111px;
+ justify-content:center;background:var(--chrome);
+ border-color:#a49b90 #fff9ef #fff9ef #a49b90;
+ box-shadow:inset 1px 1px #9d958d,inset -1px -1px #f5eee1}
+#task .clock-icon,#stage.desktop-state #task .clock-icon{width:21px;height:21px;margin:0}
+#task #wallClock{font:500 16px var(--mono);border:0;padding:0;min-width:58px}
+#desktopMenu{bottom:53px}
+/* One sentence below the two historical interface images, no repeated labels. */
+.ranking-slide .ranking-evidence{padding-top:1px;padding-bottom:0;max-width:825px;gap:18px}
+.ranking-slide .ranking-evidence .visual-card{justify-content:center;gap:0}
+.ranking-slide .ranking-evidence .image-area{max-height:520px}
+.ranking-slide .ranking-evidence .image-area img{max-height:520px}
+.ranking-slide .ranking-caption{font:700 32px/1.15 var(--pix);margin:0 0 1px;text-align:center}
+
+
+/* Unnumbered title, separate from the four research chapters. */
+#index .index-title{font-weight:600;margin-bottom:7px;border-bottom:1px solid #b6aeb7;padding-bottom:6px}
+.live-mode #index .index-title{margin-bottom:3px;padding-bottom:3px}
+#stage.title-state #tPos,#stage.title-state #task .bar{display:none}
+.ranking-slide .ranking-caption{font-size:27px;max-width:100%;line-height:1.22;text-wrap:balance}
+
+/* Paired evidence diagrams: preserve original image proportions and mark the specific
+   mechanism of authorship, not a reconstructed historical interface. */
+.authorship-slide .authorship-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;padding:0 0 6px}
+.authorship-slide .authorship-card{height:auto;justify-content:center;gap:14px;min-width:0;overflow:visible}
+.authorship-slide .authorship-evidence{display:block;width:100%;height:auto;max-height:430px;flex:none;overflow:visible}
+.authorship-slide .authorship-evidence .authorship-leaders{fill:none;stroke:#65428e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.authorship-slide .authorship-evidence .authorship-targets{fill:#b58be8;stroke:#fff;stroke-width:1.6}
+.authorship-slide .authorship-evidence .authorship-callouts{font:500 13.5px var(--mono);fill:#523a76}
+.authorship-slide .authorship-card figcaption{min-height:54px;gap:6px}
+.authorship-slide .authorship-card figcaption b{font-size:25px;white-space:nowrap}
+.authorship-slide .authorship-card figcaption a,.authorship-slide .authorship-card figcaption span{font-size:12px}
+
+/* Supplied comparison diagrams: full uncropped originals, seamlessly on the paper canvas. */
+.authorship-slide .authorship-pair{gap:14px}
+.authorship-slide .authorship-evidence.revised-authorship-image{width:100%;height:auto;aspect-ratio:1600/860;object-fit:contain;flex:none;mix-blend-mode:multiply}
+
+/* Slide 04: three connected research dimensions, rather than a project timeline. */
+.framework-slide .framework{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:45px;padding:0 5px 10px}
+.framework-slide .framework h1{font:700 34px/1.2 var(--pix);color:var(--navy);text-align:center;max-width:980px;margin:0 auto;text-wrap:balance;text-transform:none;font-style:normal;transform:none}
+.framework-slide .framework-row{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);gap:3px;align-items:center}
+.framework-card{min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin:0}
+.framework-graphic{display:block;width:100%;height:auto;aspect-ratio:300/185;overflow:visible}
+.framework-card figcaption{display:flex;flex-direction:column;gap:10px;align-items:center}
+.framework-card h2{font:700 32px/1.1 var(--pix);color:var(--navy);margin:0}
+.framework-card p{font:500 19px/1.4 var(--mono);color:#59496f;max-width:280px;min-height:82px;margin:0;text-wrap:balance}
+.framework-connector{font:400 24px/1 var(--mono);color:#9875cb;align-self:start;margin-top:105px;text-align:center}
+
+/* Slide 05: three equally sized precedent photographs, preserving their content with minimal edge cropping. */
+.precedent-slide .reference-trio .image-area{aspect-ratio:8/5;overflow:hidden}
+.precedent-slide .reference-trio .image-area img{width:100%;height:100%;object-fit:cover;object-position:center}
+
+/* Slide 07: separate the angled labels from the matrix, and identify the row totals. */
+#mx th{height:96px}
+#mx th span{margin-bottom:10px}
+#mx th.match-total{text-align:center;padding-bottom:10px;font-weight:600}
+.matrix-legend .match-key{display:flex;align-items:center;gap:8px;margin-left:auto;text-align:right}
+.matrix-slide .matrix-view{padding-bottom:24px}
+
+/* Slide 08: center the complete four-group chart beneath the chapter rule. */
+.terms-slide .term-groups{grid-template-rows:auto auto;align-content:center;row-gap:90px;padding:0 6px 16px}
+
+/* Slide 12: keep the corridor's two monitors centered in the landscape crop. */
+.precedent-slide[data-s="13"] .image-area img.access-precedent-image{object-position:50% 63%}
+
+
+/* Slide 09: one source-to-rule-to-record sequence; no enclosing figure boxes. */
+.inference-grid{grid-template-columns:1fr 1.08fr 1fr;gap:34px;padding:8px 0 56px;align-content:center}
+.inference-grid .trace-item{position:relative;gap:20px}
+.inference-grid .trace-body{height:316px;flex-direction:column;gap:12px;justify-content:center}
+.inference-grid .trace-item:not(:last-child)::after{content:"→";position:absolute;right:-30px;top:143px;color:#8754c7;font:500 25px/1 var(--mono)}
+.inference-grid .policy-paper{width:100%;max-width:280px;padding:10px 8px;display:flex;flex-direction:column;gap:8px}
+.inference-grid .policy-line{height:3px;background:#d7d0c9;width:100%;opacity:.9}
+.inference-grid .policy-line.short{width:63%}
+.inference-grid .policy-line.mid{width:82%}
+.inference-grid blockquote{font:italic 700 31px/1.23 var(--serif);margin:12px 0;color:var(--navy);letter-spacing:-.015em}
+.inference-grid blockquote strong{color:#7549aa}
+.inference-grid .trace-signal{width:100%;max-width:310px;height:172px;display:block}
+.inference-grid pre{width:100%;font:500 14px/1.58 var(--mono);background:transparent!important;white-space:pre;letter-spacing:-.04em}
+.inference-grid .rule-kw,.inference-grid .rule-fn{color:#7549aa;font-weight:700}
+.inference-grid .rule-str{color:#a34277}
+.inference-grid .trace-result{width:100%;max-width:270px;height:198px;display:block}
+.inference-grid .trace-record{width:100%;max-width:270px;text-align:center;display:flex;flex-direction:column;gap:5px;font:12px/1.35 var(--mono);color:#514b62}
+.inference-grid .trace-record-status{font-size:11px;font-weight:700;color:#a34277;letter-spacing:.08em}
+.inference-grid .trace-record strong{font:600 16px/1.3 var(--mono);color:var(--navy)}
+.inference-grid figcaption{min-height:56px}
+
+
+/* Supplied translation diagram: retain full artwork, crop only native margins
+   and embedded captions; use the deck's established caption typography. */
+.translation-strip{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;padding:8px 0 56px}
+.translation-figure{margin:0;width:100%;min-width:0;display:flex;flex-direction:column;gap:26px}
+.translation-image{position:relative;width:100%;aspect-ratio:1500/480;overflow:hidden;mix-blend-mode:multiply}
+.translation-image img{display:block;position:absolute;top:-20.833333%;left:0;width:100%;height:auto;max-width:none;max-height:none}
+.translation-captions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;text-align:center}
+.translation-captions>span{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.translation-captions b{font:700 24px/1.1 var(--pix);color:var(--navy)}
+.translation-captions small,.translation-captions a{font:13px/1.3 var(--mono);color:#514b62;text-decoration:none}
+.translation-captions a:hover,.translation-captions a:focus-visible{text-decoration:underline}
+
+/* Presentation navigation and primary actions: the same violet as the active task. */
+:is(#startPresentation,#startSimulation,#addrPrev,#addrNext,#bPrev,#bNext):not(:disabled){
+ background:var(--accent);color:var(--navy);border-color:#6f5894;
+ box-shadow:inset 2px 2px #e8d9fb,inset -2px -2px #8361b6,1px 1px #b5ac9a
+}
+:is(#startPresentation,#startSimulation,#addrPrev,#addrNext,#bPrev,#bNext):not(:disabled):is(:hover,:focus-visible){
+ background:var(--accent);outline:2px solid var(--accent-strong);outline-offset:1px;border-color:var(--accent-strong)
+}
+:is(#startPresentation,#startSimulation,#addrPrev,#addrNext,#bPrev,#bNext):not(:disabled):active{
+ box-shadow:inset 2px 2px #8361b6,inset -2px -2px #e8d9fb
+}
+
+/* Keep the side rail exactly the same on research and demonstration slides. */
+#exe{top:27px;height:797px}
+#index,.live-mode #index{
+ top:27px;left:1311px;width:270px;height:474px;max-height:none;
+ box-sizing:border-box;
+}
+#index .bd,.live-mode #index .bd{
+ flex:1;min-height:0;max-height:none;overflow:auto;
+ padding:6px 7px 4px;
+}
+#index .ix,.live-mode #index .ix{
+ font-size:12.5px;line-height:1.15;padding:2px 4px 2px 17px;
+}
+#index .act,.live-mode #index .act{
+ font-size:10.5px;line-height:1.1;margin:4px 3px 2px;
+}
+#index .index-title,.live-mode #index .index-title{
+ margin-bottom:4px;padding-bottom:4px;
+}
+#index .nav,.live-mode #index .nav{flex:none;padding:5px 5px 5px}
+#index .nav button,.live-mode #index .nav button{height:27px}
+#attempts,.live-mode #attempts{
+ top:513px;left:1311px;width:270px;height:311px;max-height:none;
+ box-sizing:border-box;overflow:hidden;
+}
+#attempts .bd{
+ flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;
+ gap:5px;padding:7px 8px;
+}
+#attempts .at{
+ flex:none;opacity:1;width:100%;text-align:left;cursor:pointer;
+ min-height:35px;padding:7px 8px;color:var(--navy);
+ background:var(--paper);border:1px solid #b9a9bc;
+}
+#attempts .at.cur{background:var(--accent);border-color:var(--accent-strong)}
+#attempts .at:is(:hover,:focus-visible){outline:2px solid var(--accent-strong);outline-offset:-2px}
+#attempts .at:active{background:var(--accent-pale)}
+#attempts .at b{font-size:15px;line-height:1.15}
+#attempts .at .r{display:none}
+#attempts .at.cur.done .r,#attempts .at.cur.progress .r{display:block;font-size:10px;line-height:1.1}
+#attempts .verdict{font:11px/1.3 var(--mono);padding:5px 6px}
+#attempts #focusTools{flex:none;gap:4px}
+#attempts #openDataCard{flex:none;padding:5px}
+#loadMsg:not([hidden]){z-index:4;background:var(--lil)}
+#loadMsg[hidden]{display:none!important}
+
+/* Leave enough room for every index entry and the sequence's contextual controls. */
+#index .ix,.live-mode #index .ix{line-height:1.12;padding:1.25px 4px 1.25px 17px}
+#attempts .at{min-height:32px;padding:5px 8px}
+#attempts .at .r{display:none!important}
+#attempts .at.cur.done .r,#attempts .at.cur.progress .r{display:block!important;color:var(--navy)}
+
+/* Provisional archive controls; keep the static index and sequence window. */
+#attempts .bd{gap:4px;padding:6px 7px}
+#attempts .at{min-height:27px;padding:3px 7px}
+#attempts .at b{font-size:14px}
+#attempts .at.cur .r{display:none!important}
+#recordsTools{flex:none;border-top:1px solid #ada5b3;padding-top:4px;display:grid;gap:3px}
+.records-label{display:flex;align-items:center;justify-content:space-between;font:700 11px var(--mono);color:var(--navy)}
+.records-label strong{font:700 13px var(--mono);color:var(--accent-strong)}
+.records-buttons{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.records-buttons button,#attempts #focusTools button{font:600 11px/1.15 var(--mono);padding:4px 2px;min-height:21px;border:1px solid #796b85;background:var(--chrome);color:var(--navy);box-shadow:inset 1px 1px #fff9f0,inset -1px -1px #a49ca3;cursor:pointer}
+.records-buttons button:is(:hover,:focus-visible),#attempts #focusTools button:is(:hover,:focus-visible){outline:1px solid var(--accent-strong);background:var(--accent-pale)}
+.records-buttons button:disabled,#attempts .at:disabled{opacity:.6;cursor:default}
+#attempts #focusTools{grid-template-columns:1fr 1fr 1fr;gap:3px}
+#attempts #focusTools .focus-label{display:none}
+#attempts #focusTools button{font-size:10px;padding:3px 2px}
+#attempts #openDataCard{display:none} /* The Result shortcut opens the card directly. */
+#attempts .verdict{font:10px/1.25 var(--mono);padding:4px 5px}
+
+#attempts #focusTools #closeSlip{grid-column:auto}
+#attempts .at.cur.done .r,#attempts .at.cur.progress .r{display:none!important}
+
+/* Enlarged cover illustration is decorative; do not let its transparent bounds block Start simulation. */
+.prototype-cover-content .visual-card img{pointer-events:none}
