@@ -274,19 +274,19 @@ function drawB(){
     ['RECORDS CLUSTER','The visitor’s name card, held by the platform',480,104,400,[654,435]],
     ['RECORD','Printed at the exit',910,104,210,[930,554]],
     ['THRESHOLD','Where the visit ends',1150,104,250,[TH,380]],
-    ['VISITOR','Leaves with a printed copy',1170,330,240,[1318,540]]];
+    ['VISITOR','Inside the room',1170,330,240,[1018,540]]];
   let leads='',boxes='';
   CALL.forEach(([cat,t,x,y,w,p0],i)=>{const p=[p0[0],p0[1]+62],h=60,at=[Math.min(Math.max(p[0],x+30),x+w-30),y+h];
-    leads+=`<line x1="${f(at[0])}" y1="${f(at[1])}" x2="${f(p[0])}" y2="${f(p[1])}" stroke="${ACC}" stroke-width="2.2" stroke-dasharray="1.5 5" stroke-linecap="round"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="10" fill="#fff" fill-opacity=".7" stroke="${ACC}" stroke-width="2.5"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.5" fill="${ACCD}"/>`;
+    leads+=`<line ${i===4?'id="visitorLeadB"':''} x1="${f(at[0])}" y1="${f(at[1])}" x2="${f(p[0])}" y2="${f(p[1])}" stroke="${ACC}" stroke-width="2.2" stroke-dasharray="1.5 5" stroke-linecap="round"/><circle ${i===4?'id="visitorRingB"':''} cx="${f(p[0])}" cy="${f(p[1])}" r="10" fill="#fff" fill-opacity=".7" stroke="${ACC}" stroke-width="2.5"/><circle ${i===4?'id="visitorDotB"':''} cx="${f(p[0])}" cy="${f(p[1])}" r="3.5" fill="${ACCD}"/>`;
     boxes+=`<rect x="${x+5}" y="${y+5}" width="${w}" height="${h}" rx="8" fill="${ACCL}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="${x+14}" y="${y+13}" width="11" height="11" rx="2.5" fill="${ACC}"/>`+tx(x+33,y+23,cat,{sz:12,c:ACCD,w:700,ls:1.6})+tx(x+14,y+45,t,{sz:13.5,w:600,x:`id="callB${i}"`});});
   g+=leads+boxes;
   // timelines: the threshold line is the moment of leaving
   const L1=862,L2=963,lbl=(x,y,b,m)=>tx(x,y,b,{sz:13,w:700,ls:1})+tx(x+b.length*8.6+10,y,m,{sz:13,c:MU,w:500});
   g+=lbl(BX0,L1-14,'THE VISIT','time the visitor spent inside the room');
-  g+=ln_([BX0,L1+11],[BXE+20,L1+11],G2,2)+`<rect id="barYou" x="${BX0}" y="${L1}" width="${1000-BX0}" height="22" fill="${MOVE}"/>`;
+  g+=ln_([BX0,L1+11],[BXE+20,L1+11],G2,2)+`<rect id="barYou" x="${BX0}" y="${L1}" width="0" height="22" fill="${MOVE}"/>`;
   g+=`<g id="tLeave" opacity="0">`+tx(TH-10,L1+42,'leaves · 14:08',{sz:13,c:K,w:700,a:'end'})+`</g>`;
   g+=lbl(BX0,L2-14,'THE RECORD','kept after the visitor leaves, with no end date');
-  g+=`<rect x="${BX0}" y="${L2}" width="${BXE-BX0}" height="22" fill="${ACC}"/>`+tx(BX0+10,L2+16,'HELD BY THE PLATFORM',{sz:12,c:'#fff',w:700,ls:1});
+  g+=`<rect id="barHeldB" x="${BX0}" y="${L2}" width="${BXE-BX0}" height="22" fill="${ACC}"/>`+tx(BX0+10,L2+16,'HELD BY THE PLATFORM',{sz:12,c:'#fff',w:700,ls:1,x:'id="heldLabelB"'});
   g+=`<g id="segB" opacity="0"><rect x="${XS}" y="${L2}" width="${BXE-XS}" height="22" fill="${ACCD}"/>`+tx(XS+10,L2+16,'NEW OWNER',{sz:12,c:'#fff',w:700,ls:1})+`</g>`+pl_([[BXE,L2-6],[BXE+22,L2+11],[BXE,L2+22]],ACC,'none',0,'id="arrB"');
   g+=`<g id="tSale" opacity="0">`+ln_([XS,L2-30],[XS,L2+22],ACCD,2.5)+tx(XS+10,L2-14,'platform changes hands',{sz:13,c:ACCD,w:700})+`</g>`;
   g+=`<g id="evid" opacity="0"><line x1="${XS+10}" y1="832" x2="${XS}" y2="${L2-30}" stroke="${ACC}" stroke-width="2.2" stroke-dasharray="1.5 5" stroke-linecap="round"/><rect x="1123" y="777" width="290" height="60" rx="8" fill="${ACCL}"/><rect x="1118" y="772" width="290" height="60" rx="8" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="1132" y="785" width="11" height="11" rx="2.5" fill="${ACC}"/>`+tx(1151,795,'TERM 9 · IN 11 OF 24 POLICIES',{sz:12,c:ACCD,w:700,ls:.7})+tx(1132,817,'A sale or merger passes data on',{sz:13.5,w:600})+`</g>`;
@@ -320,12 +320,35 @@ function panelB(){
 const wB=()=>$('walkerB');
 const poseB=n=>wB().querySelectorAll('.pz').forEach(e=>e.style.display=e.dataset.p===n?'':'none');
 function resetB(){if(B.busy)return;B={left:false,sold:false,busy:false};drawB();panelB();poseB('stand');$('bOut').disabled=false;$('bSell').disabled=true;}
-function leaveB(){if(B.busy||B.left)return Promise.resolve();B.busy=true;$('bOut').disabled=true;
+// The staged visit timeline is revealed on departure, not a live elapsed-time clock.
+const fillVisitB=p=>$('barYou').setAttribute('width',f((TH-BX0)*Math.max(0,Math.min(1,p))));
+function followVisitorB(x){
+  const target=x+18,lead=$('visitorLeadB');
+  lead.setAttribute('x1',f(Math.min(Math.max(target,1200),1380)));
+  lead.setAttribute('x2',f(target));
+  $('visitorRingB').setAttribute('cx',f(target));
+  $('visitorDotB').setAttribute('cx',f(target));
+  const outside=x>=TH;
+  $('callB4').textContent=outside?'Leaves with a printed copy':'Inside the room';
+  if(outside)$('tLeave').setAttribute('opacity','1');
+}
+async function leaveB(){
+  if(B.busy||B.left)return; B.busy=true;$('bOut').disabled=true;
   $('slipB').setAttribute('fill',ACC);poseB('hold');B.left=true;panelB();
-  return new Promise(resolve=>setTimeout(()=>{let k=0;const t=fastStudy()?0:setInterval(()=>poseB(++k%2?'walk2':'walk'),210);poseB('walk');
-    walker(wB(),[[1000,GL],[1300,GL]],p=>p,1000,()=>{clearInterval(t);poseB('hold');$('tLeave').setAttribute('opacity','1');B.busy=false;$('bSell').disabled=false;resolve();},p=>$('barYou').setAttribute('width',f(Math.min(p[0],TH)-BX0)));},fastStudy()?0:700));}
+  // Reveal the earlier portion of the staged visit while the receipt is printed.
+  if(!fastStudy())await new Promise(resolve=>{
+    let t0=null; const step=ts=>{if(t0===null)t0=ts;const p=Math.min(1,(ts-t0)/550);fillVisitB(.6*p);if(p<1)requestAnimationFrame(step);else resolve();};
+    requestAnimationFrame(step);
+  });else fillVisitB(.6);
+  return new Promise(resolve=>{let k=0;const t=fastStudy()?0:setInterval(()=>poseB(++k%2?'walk2':'walk'),210);poseB('walk');
+    walker(wB(),[[1000,GL],[1300,GL]],p=>p,2400,()=>{clearInterval(t);poseB('hold');fillVisitB(1);followVisitorB(1300);B.busy=false;$('bSell').disabled=false;resolve();},p=>{
+      fillVisitB(.6+.4*Math.min(1,Math.max(0,(p[0]-1000)/(TH-1000))));followVisitorB(p[0]);
+    });
+  });
+}
 $('bOut').onclick=leaveB;
 $('bSell').onclick=()=>{$('bSell').disabled=true;B.sold=true;panelB();
+  $('barYou').setAttribute('fill',G3);$('barHeldB').setAttribute('fill',G3);$('heldLabelB').setAttribute('fill','#494946');
   $('segB').setAttribute('opacity','1');$('evid').setAttribute('opacity','1');$('arrB').setAttribute('fill',ACCD);$('tSale').setAttribute('opacity','1');
   $('callB1').textContent='The visitor’s name card, now the new owner’s';};
 $('bR').onclick=resetB;
