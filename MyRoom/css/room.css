@@ -419,3 +419,10 @@ td.s-high{color:#D63A6E;font-weight:600}
 .walk-landing .pbody h1{font:600 3.4cqw/1.1 'EAS VHS','Pixelify Sans',sans-serif;margin:.2cqw 0 1.4cqw;color:var(--ink)}
 .walk-landing .pbody button{margin:0 auto}
 @media(prefers-reduced-motion:no-preference){.walk-focus{transition:outline-color .15s}}
+
+/* My Room toolbar: keep icon controls at left and text actions at right.
+   The first visible action receives the flexible space, including after copy. */
+#room > .toolbar > .go { flex: 0 0 auto; white-space: nowrap; }
+#room > .toolbar > #held[hidden] { display: none; }
+#room > .toolbar > .go:not(.hidden) { margin-left: auto; }
+#room > .toolbar > .go:not(.hidden) ~ .go:not(.hidden) { margin-left: 0; }
