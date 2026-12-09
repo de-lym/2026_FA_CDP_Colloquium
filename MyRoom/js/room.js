@@ -1366,7 +1366,7 @@ if(DEMO){
  });
  addEventListener('keydown',e=>{
    if(['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName)||e.target?.isContentEditable)return;
-   if(e.altKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();parent.postMessage({type:'myroom:key',key:e.key,run:DEMO_RUN},'*');}
+   if(parent!==window&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(!e.repeat)parent.postMessage({type:'myroom:key',key:e.key,run:DEMO_RUN},'*');}
  });
 }
 
