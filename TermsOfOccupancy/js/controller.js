@@ -1,7 +1,8 @@
 /* Presentation navigation preserves the live prototype's own state. The title is unnumbered; 14 numbered slides follow it. */
 let cur=-1, seen=-1, liveLoaded=false, studLoaded=false, studReady=false, wantStudy='input', opening=false, bootTimer=null;
 const complete=new Set(); let collected=false, t0=null,tick=null, renderedDemoStep=null, resultSummary=null, liveRun=0, checkpointPhase=0, pendingPhase=0, roomReady=false, archiveCount=null;
-let liveEntryCue=null,studyEntryEdge=null;
+let liveEntryCue=null,studyEntryEdge=null,scanBusy=false;
+function stopDemoScan(){if(liveLoaded){$('live').contentWindow?.postMessage({type:'myroom:command',name:'cancel-scan'},'*');}scanBusy=false;}
 let walkStep=0,walkFocus=true,walkError=false,endOpen=false,endPausedAt=null;
 const CHAPTERS=[{i:1,l:'Problem',k:0},{i:4,l:'Method',k:2},{i:10,l:'Prototype',k:4},{i:12,l:'Proposal',k:8}];
 const startIcon=TEMPLATE_START_ICON;
@@ -30,7 +31,7 @@ function loadLive(){
 }
 $('walkChapters').innerHTML=WALK.map((c,i)=>'<button type="button" class="at" data-a="'+(i+1)+'" aria-pressed="false" title="Jump directly to '+c.name+'"><b>'+String(i+1).padStart(2,'0')+' · '+c.name+'</b></button>').join('');
 function jumpWalk(i){
- if(cur<0||!S[cur].live||!roomReady||pendingPhase||i<0||i>=WALK_STEPS.length)return;
+ if(cur<0||!S[cur].live||!roomReady||pendingPhase||scanBusy||i<0||i>=WALK_STEPS.length)return;
  const q=WALK_STEPS[i];showGuide(false);walkStep=i;walkError=false;pendingPhase=1;updateAttempts();
  $('live').contentWindow.postMessage({type:'myroom:command',name:'walk',cue:q.key,focus:walkFocus},'*');
 }
@@ -56,12 +57,12 @@ function updateAttempts(){
  const q=WALK_STEPS[walkStep], s=cur>=0?S[cur]:{};
  document.querySelectorAll('.at').forEach((a,i)=>{
    a.classList.toggle('cur',i===q.chapter);a.setAttribute('aria-pressed',String(i===q.chapter));
-   a.disabled=!roomReady||!!pendingPhase;
+   a.disabled=!roomReady||!!pendingPhase||scanBusy;
  });
  $('walkPosition').textContent=(q.sub+1)+' / '+q.total;
  $('walkPosition').title='Step '+(walkStep+1)+' of '+WALK_STEPS.length+' · '+q.label;
- $('walkPrev').disabled=!roomReady||!!pendingPhase||walkStep===0;
- $('walkNext').disabled=!roomReady||!!pendingPhase||walkStep===WALK_STEPS.length-1;
+ $('walkPrev').disabled=!roomReady||!!pendingPhase||scanBusy||walkStep===0;
+ $('walkNext').disabled=!roomReady||!!pendingPhase||scanBusy||walkStep===WALK_STEPS.length-1;
  $('recordsTools').hidden=q.chapter!==6;
  updateRecordControls();
  if(!s.live)return;
@@ -86,12 +87,14 @@ function indexState(){document.querySelectorAll('.ix').forEach(b=>{const k=+b.da
 function hash(s){try{history.replaceState(null,'','#s'+s.id)}catch(e){}}
 function cancelBoot(){if(bootTimer){clearTimeout(bootTimer);bootTimer=null}opening=false}
 function title(){
+ stopDemoScan();
  if(endOpen)resetTimer();
  cancelBoot();cur=0;seen=Math.max(seen,0);hideWindows();stageState('title');$('stage').classList.remove('live-mode');$('research').style.display='flex';$('titleScreen').hidden=false;$('slideAddress').hidden=true;$('rTitle').textContent='Presentation';
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  $('notes').hidden=true;iconState();task(0,'Presentation');setNotes(S[0]);closeMenu();hash(S[0]);
 }
 function show(i,edge=null){
+ if(cur>=0&&S[cur].live&&!S[Math.min(S.length-1,Math.max(0,i))].live)stopDemoScan();
  if(endOpen){endOpen=false;$('endSystem').hidden=true;resumeEndTimer()}
  cancelBoot();i=Math.min(S.length-1,Math.max(0,i));if(i===0){title();return}
  cur=i;seen=Math.max(seen,cur);const s=S[cur];closeMenu();$('titleScreen').hidden=true;$('slideAddress').hidden=false;stageState('presentation');$('stage').classList.toggle('live-mode',!!s.live);
@@ -109,8 +112,8 @@ function renderElapsed(){const q=Math.floor((Date.now()-t0)/1000),m=Math.floor(q
 function startTimer(){resetTimer();t0=Date.now();tick=setInterval(renderElapsed,250)}
 function pauseEndTimer(){if(tick){renderElapsed();clearInterval(tick);tick=null;endPausedAt=Date.now()}}
 function resumeEndTimer(){if(endPausedAt!==null&&t0!==null){t0+=Date.now()-endPausedAt;endPausedAt=null;tick=setInterval(renderElapsed,250)}}
-function resetDemo(){liveEntryCue=null;studyEntryEdge=null;liveRun++;roomReady=false;archiveCount=null;checkpointPhase=0;pendingPhase=0;complete.clear();collected=false;resultSummary=null;renderedDemoStep=null;liveLoaded=false;studLoaded=false;studReady=false;wantStudy='input';$('live').src='about:blank';$('stud').src='about:blank';$('loadMsg').hidden=false;updateAttempts();if(cur>=0){if(S[cur].live)setTimeout(loadLive,60);if(S[cur].study)setTimeout(()=>loadStud(S[cur].study),60)}}
-function desktop(reset=false){cancelBoot();closeMenu();$('stage').classList.remove('live-mode');cur=-1;seen=-1;stageState('desktop');hideWindows();$('notes').hidden=true;iconState();task(0,'');resetTimer();if(reset)resetDemo();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function resetDemo(){scanBusy=false;liveEntryCue=null;studyEntryEdge=null;liveRun++;roomReady=false;archiveCount=null;checkpointPhase=0;pendingPhase=0;complete.clear();collected=false;resultSummary=null;renderedDemoStep=null;liveLoaded=false;studLoaded=false;studReady=false;wantStudy='input';$('live').src='about:blank';$('stud').src='about:blank';$('loadMsg').hidden=false;updateAttempts();if(cur>=0){if(S[cur].live)setTimeout(loadLive,60);if(S[cur].study)setTimeout(()=>loadStud(S[cur].study),60)}}
+function desktop(reset=false){stopDemoScan();cancelBoot();closeMenu();$('stage').classList.remove('live-mode');cur=-1;seen=-1;stageState('desktop');hideWindows();$('notes').hidden=true;iconState();task(0,'');resetTimer();if(reset)resetDemo();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function start(){if(opening||cur!==-1)return;opening=true;closeMenu();stageState('loading');task(0,'Presentation');$('boot').hidden=false;const bar=$('boot').querySelector('.boot-track i');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';bootTimer=setTimeout(()=>{bootTimer=null;opening=false;title()},matchMedia('(prefers-reduced-motion: reduce)').matches?300:1860)}
 function present(){if(cur!==0)return;show(1);if(!tick)startTimer()}
 $('startPresentation').onclick=present;
@@ -124,7 +127,7 @@ addEventListener('message',e=>{
  return;
  }
  if(e.source!==$('live').contentWindow||!e.data||typeof e.data!=='object')return;
- const d=e.data;if(d.myroom==='count'){
+ const d=e.data;if(d.type==='myroom:scan-busy'){if(d.run===String(liveRun)&&cur>=0&&S[cur].live){scanBusy=d.busy===true;updateAttempts();}return;}if(d.myroom==='count'){
    if(d.run!==String(liveRun)||!Number.isSafeInteger(d.n)||d.n<0)return;
    archiveCount=d.n;updateRecordControls();return;
  }
@@ -148,6 +151,7 @@ addEventListener('message',e=>{
  }else if(d.type==='myroom:key'&&d.run===String(liveRun)&&cur>=0&&S[cur].live&&['ArrowLeft','ArrowRight'].includes(d.key)){keyStep(d.key==='ArrowRight'?1:-1)}
 });
 function showEnd(){
+ stopDemoScan();
  if(endOpen)return;
  closeMenu();hideWindows();endOpen=true;cur=S.length-1;seen=Math.max(seen,cur);
  stageState('end');$('stage').classList.remove('live-mode');$('notes').hidden=true;
@@ -184,7 +188,7 @@ function keyboardSlide(dir){
 function keyStep(dir){
  if(endOpen||cur<0||opening){keyboardSlide(dir);return;}
  const s=S[cur];
- if(s.live){if(!roomReady||pendingPhase)return;const target=walkStep+dir;if(target>=0&&target<WALK_STEPS.length)jumpWalk(target);else keyboardSlide(dir);}
+ if(s.live){if(!roomReady||pendingPhase||scanBusy)return;const target=walkStep+dir;if(target>=0&&target<WALK_STEPS.length)jumpWalk(target);else keyboardSlide(dir);}
  else if(s.study){if(studReady)$('stud').contentWindow.postMessage({type:'myroom:study-step',study:s.study,dir},'*');}
  else keyboardSlide(dir);
 }
