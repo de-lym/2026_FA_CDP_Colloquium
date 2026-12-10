@@ -134,14 +134,14 @@ const S = [
   {
     "id": "14",
     "act": "IV · PROPOSAL",
-    "t": "13 — SPATIAL EXPERIMENT",
-    "ix": "13 A spatial experiment",
+    "t": "13 — SKETCH PROPOSAL",
+    "ix": "13 Sketch proposal",
     "win": "studies",
     "time": "",
     "say": "Next semester, the project will test whether a physical space can make these distinctions more legible. At entry, visitors can opt in to sensing or bypass it. A partition changes what they can see of the same representation. At exit, a receipt provides a copy. Under the same rules as the browser, the experiment asks whether visitors better understand what is collected, inferred, returned and retained.",
     "cue": "Choose Route 1 to demonstrate scanning, the generated room, exportable view, records cluster and the printed record; or Route 2 to bypass sensing and go straight to the record. This is a proposed installation, with no live sensors or real participant records.",
     "study": "input",
-    "h": "A spatial experiment",
+    "h": "Sketch proposal",
     "s": "Proposed installation"
   },
   {

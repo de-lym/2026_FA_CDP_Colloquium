@@ -117,7 +117,7 @@ const DEFS5=`<defs>${roomR()}
 
 const DY=20;
 function drawA(){
-  let g=DEFS+DEFS5+tx(64,52,'PROPOSED / SPATIAL STUDY',{sz:19,w:700,ls:1.5})+tx(1856,52,'SPATIAL EXPERIMENT',{sz:19,w:700,ls:1.5,a:'end'})+ln_([64,70],[1856,70],G3,2)+`<g id="room" transform="translate(0,${DY})">`;
+  let g=DEFS+DEFS5+tx(64,52,'PROPOSED / SPATIAL STUDY',{sz:19,w:700,ls:1.5})+tx(1856,52,'SKETCH PROPOSAL',{sz:19,w:700,ls:1.5,a:'end'})+ln_([64,70],[1856,70],G3,2)+`<g id="room" transform="translate(0,${DY})">`;
   // outside ground
   g+=pl_(quad(15,18.6,-.9,W),'#e9e8ec','none',0);
   // floor: grey with screentone
