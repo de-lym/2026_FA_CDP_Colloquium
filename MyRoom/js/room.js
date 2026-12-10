@@ -32,6 +32,10 @@ const DEMO=!!(window.DEMO||/[?&#]demo/.test(location.href));
 // Presentation bridge, enabled only for the embedded rehearsal mode.
 const DEMO_PARAMS=new URLSearchParams(location.search), DEMO_RUN=DEMO_PARAMS.get('run');
 let checkpointBuilding=false, phaseJumping=false, copyReady=false, sampleMode=false;
+let activeFaceScan=null;
+function notifyScanBusy(busy){if(DEMO&&parent!==window)parent.postMessage({type:'myroom:scan-busy',busy,run:DEMO_RUN},'*');}
+function cancelFaceScan(){if(!activeFaceScan)return;const op=activeFaceScan;activeFaceScan=null;op.stream?.getTracks().forEach(t=>t.stop());notifyScanBusy(false);}
+addEventListener('pagehide',cancelFaceScan);
 const reportDemo=(step,result)=>{if(DEMO&&parent!==window)parent.postMessage({type:'myroom:progress',step,result,run:DEMO_RUN,sample:sampleMode},'*');};
 if(DEMO){document.documentElement.dataset.theme='light';document.documentElement.style.cursor='url("img/cursor.svg") 1 1,auto';}
 const wait = ms => checkpointBuilding?Promise.resolve():new Promise(r=>setTimeout(r, reduce? 1 : DEMO? ms*.35 : ms));
@@ -127,6 +131,7 @@ $('taskTab').innerHTML=iconSvg(ICON.app)+'My Room.exe';
 
 let S, loop=null;
 function fresh(){
+  cancelFaceScan();
   copyReady=false;
   if(loop) clearInterval(loop);
   S={screen:'enter',recs:[],lines:[],t0:now(),tAccept:0,maxPause:0,dist:0,trace:[],clicks:[],pauses:[],events:0,last:null,still:null,
@@ -482,7 +487,9 @@ function keptFace(crop,seed){ // 80 x 80 dots; coarser toward the bottom; stray 
   const put=(x,y,s,val)=>{ for(let j=0;j<s;j++) for(let i=0;i<s;i++){ const X=x+i,Y=y+j; if(X>=0&&Y>=0&&X<n&&Y<n) bits[Y*n+X]=val; } };
   for(let k=0;k<70;k++){ const x=R()*n|0, y=R()*n|0, dx=(x-40)/27, dy=(y-36)/33, out=dx*dx+dy*dy>1; const s=R()<.8?1:R()<.7?2:4; if(out&&R()<.55) put(x,y,s,1); else if(!out) put(x,y,s,0); }
   return bits; }
-async function runScan(mode,el){
+async function runScan(mode,el,op=null){
+  const visit=S.visit, valid=()=>S.visit===visit&&(!op||activeFaceScan===op);
+  if(!valid())return;
   const V=$('scanV'), cv=$('scanCv'), g=cv.getContext('2d',{willReadFrequently:true}), list=$('scanList'), W=320, sim=mode==='standin';
   $('fFace').disabled=true; V.classList.remove('hidden'); $('scanStrip').innerHTML=''; $('scanDone').disabled=true; list.innerHTML=''; $('scanNote').textContent='';
   const add=(t,st)=>{ const li=document.createElement('li'), k=sim?'sim':st, lab={meas:'MEASURED',derived:'DERIVED',sim:'SIMULATED'}[k]; li.innerHTML=`<span>${esc(t)}</span><span class="stc ${k}">${lab}</span>`; list.appendChild(li); return li; };
@@ -491,7 +498,7 @@ async function runScan(mode,el){
   const crop=document.createElement('canvas'); crop.width=crop.height=W; const cg=crop.getContext('2d',{willReadFrequently:true});
   const D=mode==='camera'?6400:4800, t0=now(); let sm=null, hits=0, tries=0, prev=null, mot=0, nm=0, bri=0, nb=0, sym=0, ns=0, said={}, foundLi=null, vec=[];
   const once=(k,f)=>{ if(!said[k]){ said[k]=1; f(); } };
-  while(now()-t0<D){ const p=(now()-t0)/D, w=src.videoWidth||src.naturalWidth||src.width, h=src.videoHeight||src.naturalHeight||src.height;
+  while(now()-t0<D){ if(!valid())return; const p=(now()-t0)/D, w=src.videoWidth||src.naturalWidth||src.width, h=src.videoHeight||src.naturalHeight||src.height;
     if(sim) sm={x:160,y:170,s:200,q:0};
     else if(w&&h&&(mode==='camera'||tries<1)){ tries++; let f=null; try{ f=detectFace(src,w,h); }catch(e){ f=null; }
       if(f){ hits++; sm=sm?{x:sm.x*.55+f.x*.45,y:sm.y*.55+f.y*.45,s:sm.s*.7+f.s*.3,q:f.q}:f; } }
@@ -516,6 +523,7 @@ async function runScan(mode,el){
     if(p>.64&&sm) once('l',()=>{ add(nm&&mot/nm>6?'Moving':'Sits still','meas'); add(sym/ns<22?'Frontal':'Turned','derived'); add(bri/nb<70?'Dim light':bri/nb>170?'Bright light':'Even light','meas'); add(sm.s/Math.min(w||1,h||1)>.45?'Close to the screen':'At arm’s length','derived'); });
     if(p>.82&&sm) once('n',()=>add('Face → 128 numbers','derived'));
     await wait(mode==='camera'?70:100); }
+  if(!valid())return;
   const real=!sim, ok=!real||!!sm; if(!ok) add('No face found · image stored anyway','meas');
   if(!vec.length){ const v=grayOf(crop,16); for(let i=0;i<128;i++) vec.push((((v[i*2]+v[i*2+1])/2)/255).toFixed(2)); }
   // result: the strip of resolutions, then the kept face
@@ -527,7 +535,7 @@ async function runScan(mode,el){
   [8,16,32,64].forEach(n=>drawBits(fig(`${n} × ${n}`),thresh(stretch(grayOf(prep,n))),n,'#1d1a26','#fff'));
   drawBits(fig('80 × 80 · kept'),kept,80,'#1d1a26','#fff');
   { const c=fig(sim?'stand-in':'photo · not kept'), q=c.getContext('2d'); q.filter='grayscale(1)'; q.drawImage(crop,0,0,160,160); q.filter='none'; }
-  for(let k=0;k<12;k++){ drawBits(cv,keptFace(prep,vec.join('')+k),80,INK,PAPER); await wait(60); } drawBits(cv,kept,80,INK,PAPER);
+  for(let k=0;k<12;k++){ if(!valid())return; drawBits(cv,keptFace(prep,vec.join('')+k),80,INK,PAPER); await wait(60); } if(!valid())return; drawBits(cv,kept,80,INK,PAPER);
   add('Kept: 80 × 80 dots + 128 numbers','derived');
   const fc=$('faceCv'); drawBits(fc,kept,80,INK,PAPER); $('faceMesh').innerHTML='';
   $('faceRead').textContent=`Face template: [${vec.filter((_,i)=>i%16===5).join(', ')}, …] · 128 numbers${real?'':' · simulated'}`;
@@ -535,19 +543,33 @@ async function runScan(mode,el){
   for(let j=0;j<16;j++){ px.push([]); for(let i=0;i<16;i++){ const k=(j*16+i)*4; px[j].push([d16[k],d16[k+1],d16[k+2]]); } }
   S.face={px,motion:nm?mot/nm:0,simulated:!real,found:real&&ok,mode,vec};
   $('faceNote').textContent=mode==='camera'?'Done · camera off · kept in this tab':mode==='photo'?'Done · photo kept in this tab':'Camera blocked here · stand-in face · simulated';
-  $('scanNote').textContent=mode==='camera'?'Camera off.':'';
+  $('scanNote').textContent=mode==='camera'?'Camera off.':sim?'Camera unavailable or denied · simulated stand-in.':'Photo input · camera off.';
+  if(DEMO&&S.presentationSample&&S.screen==='find'&&S.found){S.found=null; $('fRes').innerHTML=''; $('fNext').disabled=true; $('fNote').textContent='Face input changed · run simulated search again.';}
   log(real?(ok?`Face found (${hits} of ${tries} frames). Stored as 80 × 80 dots and 128 numbers.`:'No face found. The image was stored anyway.'):'Simulated face scan finished.',4);
   $('scanDone').disabled=false; $('fFace').disabled=false; $('faceBox').classList.remove('hidden'); $('fFace').classList.add('done');
 }
 $('scanDone').onclick=()=>$('scanV').classList.add('hidden');
 $('fFace').onclick=()=>{ if($('fFace').disabled) return; closeAsk(); sysAsk('face'); };
 async function startCamScan(){
-  let st=null, v=null;
-  try{ st=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});
-    v=document.createElement('video'); v.muted=true; v.playsInline=true; v.srcObject=st; await v.play();
-    for(let i=0;i<20&&!v.videoWidth;i++) await wait(50); }
-  catch(e){ if(st) st.getTracks().forEach(t=>t.stop()); st=null; }
-  if(st){ await runScan('camera',v); st.getTracks().forEach(t=>t.stop()); } else await runScan('standin');
+  if(!agreed(4)||activeFaceScan)return;
+  const op={visit:S.visit,stream:null};activeFaceScan=op;notifyScanBusy(true);
+  let v=null;
+  const valid=()=>activeFaceScan===op&&S.visit===op.visit;
+  $('fFace').disabled=true;
+  try{
+    try{
+      op.stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});
+      if(!valid())return;
+      v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=op.stream;await v.play();
+      for(let i=0;i<40&&!v.videoWidth;i++){if(!valid())return;await new Promise(r=>setTimeout(r,50));}
+      if(!v.videoWidth)throw Error('No camera frames');
+    }catch(e){op.stream?.getTracks().forEach(t=>t.stop());op.stream=null;v=null;}
+    if(!valid())return;
+    await runScan(v?'camera':'standin',v,op);
+  }finally{
+    op.stream?.getTracks().forEach(t=>t.stop());if(v)v.srcObject=null;
+    if(activeFaceScan===op){activeFaceScan=null;notifyScanBusy(false);$('fFace').disabled=!agreed(4);}
+  }
 }
 $('fPhoto').onchange=async e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return; const img=new Image(), u=URL.createObjectURL(f); img.src=u;
   try{ await img.decode(); await runScan('photo',img); }catch(err){ $('faceNote').textContent='That file could not be read.'; } URL.revokeObjectURL(u); e.target.value=''; };
@@ -1257,6 +1279,8 @@ function showConsent(cue){
  completeSampleConsent(3);
 }
 async function prepareSearch(){
+ if(activeFaceScan)throw Error('Finish the face scan first');
+ $('scanV').classList.add('hidden');closeAsk();
  if(S.screen!=='find'||!S.presentationSample)showConsent('conditions');
  sampleMode=true;S.presentationSample=true;
  if(!$('fName').value.trim())$('fName').value='Sample Visitor';
@@ -1304,7 +1328,7 @@ async function ensureResult(){
  closeWalkWindows();
 }
 async function goToCue(cue,focus){
- if(phaseJumping)return;
+ if(phaseJumping||activeFaceScan)return;
  phaseJumping=true;checkpointBuilding=true;tourFocus=focus!==false;focusTour();
  try{
    if(['opening','intro','required','refusal','optional','conditions'].includes(cue)){
@@ -1357,6 +1381,7 @@ if(DEMO){
  addEventListener('message',e=>{
    if(e.source!==parent||e.data?.type!=='myroom:command')return;
    const {name,cue,focus,on}=e.data;
+   if(name==='cancel-scan'){cancelFaceScan();$('scanV').classList.add('hidden');$('fFace').disabled=!agreed(4);return;}
    if(name==='walk'){goToCue(cue,focus);return;}
    if(name==='highlight'){tourFocus=on!==false;applyTourFocus();return;}
    if(name==='close'){closeW('wSlip');return;}
@@ -1366,7 +1391,7 @@ if(DEMO){
  });
  addEventListener('keydown',e=>{
    if(['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName)||e.target?.isContentEditable)return;
-   if(parent!==window&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(!e.repeat)parent.postMessage({type:'myroom:key',key:e.key,run:DEMO_RUN},'*');}
+   if(parent!==window&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(!e.repeat&&!activeFaceScan)parent.postMessage({type:'myroom:key',key:e.key,run:DEMO_RUN},'*');}
  });
 }
 
